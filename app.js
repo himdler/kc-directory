@@ -74,11 +74,36 @@
     PROVIDERS.forEach((p) => { p._hay = buildHay(p); });
 
     renderStats();
+    applyQueryParams();
     renderAllChips();
     syncFlagUI();
     $('#sortSelect').value = state.sort;
     apply();
     calculate();
+  }
+
+  // 가이드 CTA용 딥링크: ?type=agency&domain=battery&region=gyeonggi&flag=feePublic&sort=name
+  function applyQueryParams() {
+    let q;
+    try { q = new URLSearchParams(location.search); } catch (_) { return; }
+    const type = q.get('type');
+    if (type && ['all', 'agency', 'official', 'lab'].includes(type)) state.type = type;
+    const domains = q.get('domain');
+    if (domains) {
+      domains.split(',').forEach((d) => {
+        if (META.labelSets.domain[d]) state.domains.add(d);
+      });
+    }
+    const region = q.get('region');
+    if (region && META.labelSets.region[region]) state.region = region;
+    const flags = q.get('flag');
+    if (flags) {
+      flags.split(',').forEach((f) => {
+        if (['feePublic', 'overseasSupport', 'testDirect'].includes(f)) state.flags.add(f);
+      });
+    }
+    const sort = q.get('sort');
+    if (['default', 'name', 'region', 'type'].includes(sort)) state.sort = sort;
   }
 
   function bindShellEvents() {
