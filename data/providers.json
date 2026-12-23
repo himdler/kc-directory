@@ -1,0 +1,3433 @@
+{
+  "meta": {
+    "title": "KC인증 비교 디렉토리 — 1차 데이터",
+    "verifiedAt": "2026-12-23",
+    "timezone": "Asia/Bangkok (사용자 현지 기준 확인일)",
+    "counts": {
+      "total": 71,
+      "agency": 19,
+      "official": 7,
+      "lab": 45,
+      "feePublic": 3,
+      "overseasSupport": 10,
+      "testDirect": 52,
+      "rraTotalRows": 53,
+      "rraExcludedInhouse": 4
+    },
+    "rraExcluded": [
+      {
+        "designationNo": "KR0004",
+        "name": "삼성전자(주) 제1시험기관",
+        "reason": "대기업 자사 전용 시험소(외부 의뢰 불가) — 디렉토리 본문에서 제외"
+      },
+      {
+        "designationNo": "KR0016",
+        "name": "엘지전자(주)디지털미디어규격시험소",
+        "reason": "대기업 자사 전용 시험소(외부 의뢰 불가) — 디렉토리 본문에서 제외"
+      },
+      {
+        "designationNo": "KR0028",
+        "name": "삼성전자(주) 제3시험기관",
+        "reason": "대기업 자사 전용 시험소(외부 의뢰 불가) — 디렉토리 본문에서 제외"
+      },
+      {
+        "designationNo": "KR0152",
+        "name": "엘지전자(주) 홈어플라이언스 전자파규격시험소",
+        "reason": "대기업 자사 전용 시험소(외부 의뢰 불가) — 디렉토리 본문에서 제외"
+      }
+    ],
+    "labelSets": {
+      "type": {
+        "agency": "민간 대행업체",
+        "official": "공식 안전인증기관",
+        "lab": "지정 시험기관"
+      },
+      "region": {
+        "seoul-incheon": "서울·인천",
+        "gyeonggi": "경기",
+        "chungcheong-etc": "충청·기타"
+      },
+      "domain": {
+        "radio": "전파·EMC",
+        "wireless": "무선(Wi-Fi·블루투스)",
+        "electrical": "전기안전",
+        "battery": "배터리(KC62133-2)",
+        "child-household": "어린이·생활용품",
+        "overseas": "해외인증(FCC·CE·TELEC)"
+      }
+    },
+    "notes": [
+      "지정 시험기관: 국립전파연구원 지정시험기관 현황(rra.go.kr) 53개 행 중 대기업 자사 전용 4곳(삼성전자 2, LG전자 2)을 제외한 49곳을 수집. 이 중 KTC·KCL·KTL·KTR 4곳은 국가기술표준원 공식 안전인증기관과 중복되어 공식 안전인증기관으로 통합 표기(지정번호 병기). 결과적으로 지정 시험기관 단독 45곳 + 공식 안전인증기관 7곳.",
+      "공식 안전인증기관 7곳: 국가기술표준원 전기용품·생활용품·어린이제품 안전인증기관 목록(kats.go.kr)에서 확인.",
+      "민간 대행업체 19곳: 각 업체 공식 홈페이지에서 전화·주소·취급 분야를 직접 확인. 대행비가 공개된 곳은 LooKC·일 잘하는 도깨비 인증연구소·해봄관세사무소 3곳이며 나머지는 \"견적 문의(미공개)\"로 표기.",
+      "모든 항목의 확인일은 2026-12-23. 전화번호·주소·홈페이지는 변동될 수 있으므로 계약 전 공식 페이지에서 재확인 필요.",
+      "수집 데이터는 공개 웹/공공기관 목록만 사용했으며 유료 API·비용 발생 서비스는 사용하지 않음."
+    ],
+    "sources": [
+      {
+        "name": "국립전파연구원 지정시험기관 현황",
+        "url": "https://www.rra.go.kr/ko/license/A_e_testorgan.do"
+      },
+      {
+        "name": "국가기술표준원 전기용품 안전관리제도 및 대상품목",
+        "url": "https://www.kats.go.kr/content.do?cmsid=44"
+      },
+      {
+        "name": "국가기술표준원 생활용품 안전인증",
+        "url": "https://www.kats.go.kr/content.do?cmsid=49"
+      },
+      {
+        "name": "국가기술표준원 어린이제품 안전인증",
+        "url": "https://kats.go.kr/content.do?cmsid=496"
+      },
+      {
+        "name": "공공데이터포털 국가기술표준원 제품안전 인증기관",
+        "url": "https://www.data.go.kr/data/15040699/fileData.do"
+      }
+    ],
+    "calculator": {
+      "agencyFeeRanges": [
+        {
+          "key": "radio",
+          "label": "적합성평가(전파인증)",
+          "min": 298000,
+          "max": 600000,
+          "basis": "일 잘하는 도깨비 298,000원(패키지), LooKC 일반 300,000원·무선 600,000원 (VAT 별도). 해봄관세사무소 30,000원은 관세사 서류 대행 중심 단가로 시세 범위에서 제외."
+        },
+        {
+          "key": "electrical",
+          "label": "전기용품",
+          "min": 598000,
+          "max": 700000,
+          "basis": "일 잘하는 도깨비 598,000원(패키지), LooKC 700,000원 (VAT 별도)."
+        },
+        {
+          "key": "child",
+          "label": "어린이제품",
+          "min": 150000,
+          "max": 200000,
+          "basis": "LooKC 공개 단가: 공급자적합성확인·안전확인 150,000원, 안전인증/복합 200,000원 (VAT 별도)."
+        },
+        {
+          "key": "household",
+          "label": "생활용품",
+          "min": 200000,
+          "max": 250000,
+          "basis": "LooKC 공개 단가: 안전확인·공급자적합성확인·안전기준준수 200,000원, 안전인증/복합 250,000원 (VAT 별도)."
+        }
+      ],
+      "feeDisclosureSources": [
+        {
+          "name": "LooKC KC인증대행 비용 안내",
+          "url": "https://guide.lookc.im/agency/price-table"
+        },
+        {
+          "name": "일 잘하는 도깨비 인증연구소 표준수수료",
+          "url": "https://www.1dokb.com/kc-electronics-home"
+        },
+        {
+          "name": "해봄관세사무소 KC인증·전파 대행 비용",
+          "url": "https://haebomcustoms.co.kr/kc-certification"
+        }
+      ]
+    }
+  },
+  "providers": [
+    {
+      "id": "official-ktc",
+      "name": "한국기계전기전자시험연구원 (KTC)",
+      "legalName": "(재)한국기계전기전자시험연구원",
+      "type": "official",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 군포시 흥안대로27번길 22 (금정동)",
+      "phone": "1899-7564",
+      "altPhone": "031-428-3705 (RRA 전파 시험 문의)",
+      "email": null,
+      "website": "https://www.ktc.re.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 전기용품 안전인증기관 · 생활용품·어린이제품 안전인증기관",
+        "RRA 지정시험기관 KR0006 (EMC·무선·SAR·유선, 미국·캐나다·베트남·인도네시아)",
+        "리튬이차전지 KC 62133-2 안전인증·안전확인 시험"
+      ],
+      "caution": "안전인증 대상은 제품시험 + 공장심사, 인증 후 정기검사(연 1회 이상) 대상",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=44",
+        "https://www.kats.go.kr/content.do?cmsid=49",
+        "https://kats.go.kr/content.do?cmsid=496",
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://ktc.re.kr/web_united/task/task.asp?pagen=2521"
+      ],
+      "designationNo": "KR0006",
+      "rraFieldsRaw": "캐나다 무선,EMC,전자파강도,인도네시아 무선,무선,유선,미국 EMC,미국 무선",
+      "rraPhone": "031-428-3705",
+      "rraAddress": "경기도 군포시 흥안대로27번길 22,(금정동) (22, Heungan-daero, 27 Beon-gil, Gunpo-si, Gyeonggi-do, 15809, Rep. of Korea)",
+      "rraWebsite": "http://www.ktc.re.kr",
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "official-kcl",
+      "name": "한국건설생활환경시험연구원 (KCL)",
+      "legalName": "(재)한국건설생활환경시험연구원",
+      "type": "official",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 금천구 가산디지털1로 199",
+      "phone": "02-2102-2500",
+      "altPhone": "02-2102-2540 (어린이제품 일반용품)",
+      "email": null,
+      "website": "https://www.kcl.re.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 전기용품 안전인증기관 · 생활용품·어린이제품 안전인증기관",
+        "RRA 지정시험기관 KR0164 (EMC·무선·SAR·유선, 미국 EMC)",
+        "소형 배터리 KC 62133-2·UN38.3, EV·ESS 배터리 시험"
+      ],
+      "caution": "안전인증 대상은 제품시험 + 공장심사, 인증 후 정기검사 대상",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=44",
+        "https://www.kats.go.kr/content.do?cmsid=49",
+        "https://kats.go.kr/content.do?cmsid=496",
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.kcl.re.kr/site/homepage/menu/viewMenu.do?menuid=002001001001",
+        "https://kcl.re.kr/site/homepage/menu/viewMenu.do?menuid=001012003002"
+      ],
+      "designationNo": "KR0164",
+      "rraFieldsRaw": "EMC,무선,SAR,유선,미국 EMC",
+      "rraPhone": "032-728-5597",
+      "rraAddress": "서울특별시 금천구 가산디지털1로 199",
+      "rraWebsite": "http://www.kcl.re.kr",
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "official-ktl",
+      "name": "한국산업기술시험원 (KTL)",
+      "legalName": "한국산업기술시험원",
+      "type": "official",
+      "regions": [
+        "chungcheong-etc",
+        "seoul-incheon"
+      ],
+      "address": "경상남도 진주시 충의로 10 (충무공동) / 서울고객지원센터: 서울특별시 구로구 디지털로 26길 87 (구로동)",
+      "phone": "080-808-0114",
+      "altPhone": "02-860-1247 (KC 전분야 접수·상담)",
+      "email": null,
+      "website": "https://www.ktl.re.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 전기용품 안전인증기관",
+        "RRA 지정시험기관 KR0009 (EMC·무선·유선·전자파강도, 미국·캐나다·베트남·인도네시아)",
+        "이차전지 시험(전기용품 안전확인, IECEE CBTL) · 서울고객지원센터 운영"
+      ],
+      "caution": "본원은 진주(경남), 서울고객지원센터에서 접수·상담 가능",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=44",
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.ktl.re.kr/main.do",
+        "https://customer.ktl.re.kr/web/contents/K504070000.do",
+        "https://customer.ktl.re.kr/web/contents/K200200000.do"
+      ],
+      "designationNo": "KR0009",
+      "rraFieldsRaw": "캐나다 무선,EMC,전자파강도,인도네시아 무선,무선,유선,미국 EMC,미국 무선",
+      "rraPhone": "02-860-1452",
+      "rraAddress": "서울특별시 구로구 디지털로 26길 87(구로동)",
+      "rraWebsite": "http://www.ktl.re.kr",
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "충청·기타",
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "official-ktr",
+      "name": "한국화학융합시험연구원 (KTR)",
+      "legalName": "(재)한국화학융합시험연구원",
+      "type": "official",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 과천시 교육원로 98 (중앙동)",
+      "phone": "1577-0091",
+      "altPhone": "02-2164-0011",
+      "email": null,
+      "website": "https://www.ktr.or.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 전기용품 안전인증기관 · 생활용품·어린이제품 안전인증기관",
+        "RRA 지정시험기관 KR0030 (EMC·무선·SAR, 미국·인도네시아)",
+        "이차전지[소형] KC 62133-2 시험 · IECEE CBTL"
+      ],
+      "caution": "안전인증 대상은 제품시험 + 공장심사, 인증 후 정기검사 대상",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=44",
+        "https://www.kats.go.kr/content.do?cmsid=49",
+        "https://kats.go.kr/content.do?cmsid=496",
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://ktr.or.kr/test-evaluation/led/contentsid/2043/index.do"
+      ],
+      "designationNo": "KR0030",
+      "rraFieldsRaw": "EMC,전자파강도,인도네시아 무선,무선,SAR,미국 EMC,미국 무선",
+      "rraPhone": "02-2092-4071",
+      "rraAddress": "경기도 과천시 교육원로 98(중앙동)",
+      "rraWebsite": "http://www.ktr.or.kr",
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "official-katri",
+      "name": "KATRI시험연구원 (한국의류시험연구원)",
+      "legalName": "KATRI시험연구원",
+      "type": "official",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 동대문구 왕산로 51",
+      "phone": "02-3668-3000",
+      "altPhone": null,
+      "email": null,
+      "website": "https://www.katri.re.kr",
+      "domains": [
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 생활용품 안전인증기관 (물놀이기구·가정용 압력냄비·비비탄총·가스라이터)",
+        "KATS 어린이제품 안전인증기관 (어린이용 물놀이기구·비비탄총)"
+      ],
+      "caution": "안전인증 대상은 제품시험 + 공장심사, 인증 후 정기검사 대상",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=49",
+        "https://kats.go.kr/content.do?cmsid=496"
+      ],
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "official-fiti",
+      "name": "FITI시험연구원",
+      "legalName": "FITI시험연구원",
+      "type": "official",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 강서구 마곡중앙8로 3길 79 (마곡동)",
+      "phone": "02-3299-8000",
+      "altPhone": null,
+      "email": null,
+      "website": "https://www.fiti.re.kr",
+      "domains": [
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 생활용품 안전인증기관 (가정용 압력냄비·비비탄총)",
+        "KATS 어린이제품 안전인증기관 (어린이용 물놀이기구·비비탄총·놀이기구)"
+      ],
+      "caution": "안전인증 대상은 제품시험 + 공장심사, 인증 후 정기검사 대상",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=49",
+        "https://kats.go.kr/content.do?cmsid=496"
+      ],
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "official-kotiti",
+      "name": "KOTITI시험연구원",
+      "legalName": "KOTITI시험연구원",
+      "type": "official",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 과천시 과천대로7나길 48",
+      "phone": "02-3451-7000",
+      "altPhone": null,
+      "email": null,
+      "website": "https://www.kotiti.re.kr",
+      "domains": [
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "시험·심사비는 품목·모델별 기관 견적(공개 단가표 확인 안 됨) — 시험비 직접 수행",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "KATS 생활용품 안전인증기관 (물놀이기구·가정용 압력냄비·비비탄총·가스라이터)",
+        "KATS 어린이제품 안전인증기관 (어린이용 물놀이기구·비비탄총)"
+      ],
+      "caution": "안전인증 대상은 제품시험 + 공장심사, 인증 후 정기검사 대상",
+      "sourceUrls": [
+        "https://www.kats.go.kr/content.do?cmsid=49",
+        "https://kats.go.kr/content.do?cmsid=496"
+      ],
+      "typeLabel": "공식 안전인증기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-lookc",
+      "name": "LooKC (룩케이씨)",
+      "legalName": "주식회사 아이씨티컴플라이언스 (ICTC)",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 수지구 포은대로59번길 37, 시그니처광교 1차 714호",
+      "phone": "070-8655-2015",
+      "altPhone": "031-214-7537 (비즈니스 문의)",
+      "email": "helper@ictcom.co.kr",
+      "website": "https://guide.lookc.im/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": true,
+      "feeSummary": "대행비 고정 공개(VAT 별도): 적합성평가 일반 300,000원·무선 600,000원 / 전기용품 700,000원 / 어린이제품 150,000~200,000원 / 생활용품 200,000~250,000원 / 변경 150,000원·양도양수 200,000원. 시험비는 시험기관 실비 별도.",
+      "feeDetail": [
+        "적합성평가(전파): 일반 300,000원 · 무선 600,000원 · 변경신고 150,000원 · 양도양수 200,000원",
+        "전기용품: 일반 700,000원 · 변경신고 150,000원 · 양도양수 200,000원",
+        "어린이제품: 공급자적합성확인·안전확인 150,000원 · 안전인증/복합 200,000원",
+        "생활용품: 안전확인·공급자적합성확인·안전기준준수 200,000원 · 안전인증/복합 250,000원",
+        "에너지소비효율등급 300,000원 · 대기전력저감프로그램 300,000원",
+        "시험비는 시험기관 청구 금액 그대로 실비(협약 시험기관 일반의뢰시험 최대 50% 할인)"
+      ],
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "대행비 고정·시험비 실비 분리 공개",
+        "2015년부터 누적 3,000건 이상 인증 프로젝트",
+        "해외 제조사 직접 컨택",
+        "LooKC 인증 검색·크롬 익스텐션 운영"
+      ],
+      "caution": "무선·대형·복합기기, 복수 인증 필요 시 추가 비용 발생(사전 안내)",
+      "sourceUrls": [
+        "https://guide.lookc.im/agency/price-table",
+        "https://guide.lookc.im/about/company"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-kcr",
+      "name": "케이씨알 (KCR)",
+      "legalName": "KCR Co., Ltd.",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 군포시 공단로140번길 46, 1223호",
+      "phone": "070-4024-9998",
+      "altPhone": "070-8657-3254 (어린이·생활화학제품)",
+      "email": "info@kcrlab.co.kr",
+      "website": "https://www.kcrlab.co.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 홈페이지에 고정 대행비 없음",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "KC 전자파·전기안전·어린이·생활용품 + CE/FCC/TELEC/CCC 등 20+ 인증",
+        "해외 제조자를 위한 국내 대리인 서비스",
+        "누적 5,000건 이상 프로젝트(2025년까지)",
+        "2차 배터리 KC 62133-2 안내(셀·팩, 9~12주)"
+      ],
+      "caution": "배터리 셀·팩 샘플 수·CB 성적서 보유 여부에 따라 비용·기간 변동",
+      "sourceUrls": [
+        "https://www.kcrlab.co.kr/",
+        "https://www.kcrlab.co.kr/2차-배터리-kc인증-안내-kc-certification-for-secondary-battery-2/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-1kc",
+      "name": "원케이씨 (1KC)",
+      "legalName": "주식회사 원케이씨 (1kc Inc.)",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 화성시 만세구 남양읍 역골동로 165, 2층 210호",
+      "phone": "070-8983-5777",
+      "altPhone": null,
+      "email": "info@1kc.kr",
+      "website": "https://1kc.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "고정 단가표 비공개 — 1KC봇이 제품 정보 기반 예상 비용 자동 안내(1차 상담), 최종 견적은 담당자 확인",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "배터리 KC62133-2·전자파·무선·안전인증 전문",
+        "중국·일본 제조사 대응(중문·영문 기술자료 검토)",
+        "KTL·KTR·KTC 시험소 직접 대응",
+        "15년+ 인증 실무 경험 · 1KC봇 운영"
+      ],
+      "caution": "1KC봇 안내는 1차 상담이며 최종 인증 범위·견적은 담당자 확인",
+      "sourceUrls": [
+        "https://1kc.kr/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-kcta",
+      "name": "한국인증기술원 (KCTA)",
+      "legalName": "한국인증기술원",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 안산시 상록구 해양3로 15, 그랑시티 시그니처타워 1105호",
+      "phone": "010-2485-7612",
+      "altPhone": "카카오톡 ID jaein72",
+      "email": "rex@kcta.kr",
+      "website": "https://kcta.kr/",
+      "domains": [
+        "radio",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 제품 사양에 따라 비용·일정 상이",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "KC인증 대행 전문(전기·전자제품, 어린이제품, 생활화학제품)",
+        "누적 인증 4,000건 이상(홈페이지 표기)",
+        "경력 29년 대표 직접 상담",
+        "SBS 고수열전 출연"
+      ],
+      "caution": "kct21.co.kr의 한국인증기술원(KCT)과 이름이 같은 별개 업체",
+      "sourceUrls": [
+        "https://kcta.kr/",
+        "http://kcta.kr/bbs/content.php?co_id=company",
+        "http://kcta.kr/bbs/content.php?co_id=kct1"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-certinara",
+      "name": "인증나라",
+      "legalName": "씨엠앤씨 (CM&C)",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "인천광역시 부평구 주부토로 236, A동 S812호 (갈산동, 인천테크노밸리 U1센터)",
+      "phone": "032-209-1919",
+      "altPhone": "010-5297-1736",
+      "email": "certinara@gmail.com",
+      "website": "https://www.certinara.co.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 온라인 견적 문의·카카오톡 상담",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "KC 전자파적합성평가·전기용품·생활용품·어린이제품·생활화학·에너지관리",
+        "해외인증·신뢰성 시험·디버깅",
+        "인증나라 앱 운영",
+        "대표 김진욱"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://www.certinara.co.kr/",
+        "https://certinara.com/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-1dokb",
+      "name": "일 잘하는 도깨비 인증연구소",
+      "legalName": "일 잘하는 도깨비 행정사사무소",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 백옥대로 1048 (생활환경소재센터) / 전기전자센터: 경기도 용인시 처인구 명지로 15-20",
+      "phone": "031-339-9711",
+      "altPhone": null,
+      "email": "customers@1dokb.com",
+      "website": "https://www.1dokb.com/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": true,
+      "feeSummary": "표준수수료 공개(VAT 별도, 검사비 미포함): 전파인증 대행 패키지 298,000원 / 전기인증 대행 패키지 598,000원 / 부가신고(변경·동일모델 추가 등) 19,800원 / 공장심사 상담 필요",
+      "feeDetail": [
+        "전파인증 대행 패키지(검사+신고): 298,000원",
+        "전기인증 대행 패키지(검사+신고): 598,000원",
+        "부가신고 패키지(변경·동일모델 추가 등): 19,800원",
+        "공장심사 대행 패키지: 상담 필요",
+        "검사비(시험소 수수료) 미포함 · VAT 별도"
+      ],
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "표준수수료 정책 공개",
+        "365일 24시간 전국 유선상담",
+        "중복검사 면제·파생신고 가능성 검토",
+        "설명서·표시사항 제작 가이드"
+      ],
+      "caution": "고위험 제품(공장심사 대상)은 품질문서·규모·위치에 따라 추가 비용",
+      "sourceUrls": [
+        "https://www.1dokb.com/kc-electronics-home",
+        "https://www.1dokb.com/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-haebom",
+      "name": "해봄관세사무소",
+      "legalName": "해봄관세사무소",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 송파구 송파대로49길 6, 유복빌딩 8층",
+      "phone": "02-824-1423",
+      "altPhone": null,
+      "email": "hbcus@hbcus.co.kr",
+      "website": "https://haebomcustoms.co.kr/kc-certification",
+      "domains": [
+        "radio",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": true,
+      "feeSummary": "KC인증 대행 30,000원(동일 모델 기준, 모델 수 따라 할증) / 전파법 면제확인 50,000원 / 전안법 면제확인 50,000원부터 (2026-11 기준, VAT 별도)",
+      "feeDetail": [
+        "전기·전파·어린이제품 인증 대행: 30,000원 (동일 모델 기준, 모델 수에 따라 할증)",
+        "전파법 면제확인: 50,000원",
+        "전안법 면제확인: 50,000원부터",
+        "모든 금액 VAT 별도 · 2026년 11월 기준"
+      ],
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "관세사 15년 경력(대표 김나리)",
+        "인증 면제 요건(연구·전시·샘플) 검토 특화",
+        "HS-CODE·통관 연계",
+        "어린이제품·생활용품 통합 관리"
+      ],
+      "caution": "시험비·기관 수수료는 별도이며, 관세사 서류 대행 중심 단가임",
+      "sourceUrls": [
+        "https://haebomcustoms.co.kr/kc-certification"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-rapa",
+      "name": "케이씨인증센터",
+      "legalName": "케이씨인증센터(주)",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 송파구 오금로32길 10, 2동 906호",
+      "phone": "010-5611-3251",
+      "altPhone": null,
+      "email": "kc@rapa.co.kr",
+      "website": "https://rapa.co.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개)",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "KC 전자파·전기·생활·어린이·생활화학·에너지",
+        "의료기기·의약외품·화장품·가스용품 등 기타 인증",
+        "CE·FCC·TELEC·CCC 해외인증 지원"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://rapa.co.kr/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-hmkc",
+      "name": "희명인증",
+      "legalName": "HM Corp.",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 강서구 공항대로 220, 우성에스비타워 2차 906호",
+      "phone": "02-6204-0990",
+      "altPhone": null,
+      "email": "kc@hmkc.kr",
+      "website": "https://www.hmkc.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개)",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "KC 안전인증·안전확인·공급자적합성",
+        "KC 전파인증",
+        "유럽·미주·아시아 해외인증 토탈 컨설팅"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://www.hmkc.kr/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-h2b",
+      "name": "에이치투비 (H2B Korea)",
+      "legalName": "주식회사 에이치투비",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "인천광역시 연수구 갯벌로 12, 미추홀타워 별관 A동 4층 414호 (송도동)",
+      "phone": "070-8065-0839",
+      "altPhone": null,
+      "email": "smp@h2bkorea.com",
+      "website": "https://www.h2bkorea.com/kc",
+      "domains": [
+        "radio",
+        "electrical",
+        "child-household",
+        "battery"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개)",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "중국 수입 전문 플랫폼 — 대표 직접 컨설팅",
+        "KC 전자파·전기용품·생활용품·어린이제품",
+        "중국 공장 소싱·수입·통관 원스톱",
+        "2021년 청년창업사관학교 선정"
+      ],
+      "caution": "주소는 공공 사업자등록정보 기준(2026-12-23 조회)",
+      "sourceUrls": [
+        "https://www.h2bkorea.com/kc",
+        "https://www.h2bkorea.com/",
+        "https://bizwiki.co.kr/biz/3638602242"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "전기안전",
+        "어린이·생활용품",
+        "배터리(KC62133-2)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-injeung",
+      "name": "인증대행나라",
+      "legalName": "인증대행나라 (행정사합동사무소)",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "인천광역시 계양구 오조산로45번길 12, 706호 (서울센터·부산 남부지사 등 전국 7개 지사)",
+      "phone": "070-8657-1888",
+      "altPhone": null,
+      "email": "lawyeom@naver.com",
+      "website": "https://injeung.jungeui.com/service/kc/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 무료 인증진단 제공",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "KC인증 + 벤처기업·이노비즈 등 기업인증 통합 컨설팅",
+        "외국 제조업자 국내 대리인 선임",
+        "전국 7개 지사 운영"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://injeung.jungeui.com/service/kc/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-dkcert",
+      "name": "디케이인증원",
+      "legalName": "DK Certification Institution Co., Ltd.",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 수지구 광교마을로 83, 5층 B135호 (상현동, 위너스타워)",
+      "phone": null,
+      "altPhone": "대표 전화 미표기 — 홈페이지 문의·이메일 접수",
+      "email": "contact@dkcert.com",
+      "website": "https://www.dkcert.com/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 홈페이지 견적요청 접수",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "KC 전자파·전기·생활·어린이",
+        "CE·FCC·일본·중국·러시아 해외인증",
+        "신뢰성 시험·ISO 경영시스템 인증",
+        "대표 Eunhye Lee"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://www.dkcert.com/",
+        "https://www.dkcert.com/en/inquiries-en/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-kct21",
+      "name": "한국인증기술원 (KCT)",
+      "legalName": "한국인증기술원(주)",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 송파구 송파대로 260, 제일오피스텔 5층 오피스허브 109호 (가락동)",
+      "phone": "070-8273-9409",
+      "altPhone": null,
+      "email": "jkkim.kct@gmail.com",
+      "website": "http://www.kct21.co.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "battery",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개)",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "2009년 설립",
+        "EMC·RF·SAR·전기안전·배터리·신뢰성 시험",
+        "해외 98개국 규격인증(CE·FCC·TELEC·VCCI 등)",
+        "시험 부적합 시 EMI/ESD 디버깅 지원"
+      ],
+      "caution": "kcta.kr의 한국인증기술원(KCTA)과 이름이 같은 별개 업체",
+      "sourceUrls": [
+        "http://www.kct21.co.kr/",
+        "http://www.kct21.co.kr/sub2/s5.htm"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "배터리(KC62133-2)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-inhega",
+      "name": "유선행정사사무소",
+      "legalName": "유선행정사사무소",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 중구 퇴계로 324, 3층 (광희동2가, 성우빌딩)",
+      "phone": "02-325-8222",
+      "altPhone": null,
+      "email": "help@inhega.co.kr",
+      "website": "https://inhega.co.kr/services/kc-radio-certification",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개)",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "행정사 — 신청·신고 서류 작성·제출·보완 대행(시험은 시험기관 수행)",
+        "외국 제조업자 국내 대리인 선임",
+        "한국어·영어·중국어·일본어 상담",
+        "전파 적합인증·적합등록, 안전인증·안전확인·공급자적합성"
+      ],
+      "caution": "시험·공장심사는 시험기관·인증기관이 수행",
+      "sourceUrls": [
+        "https://inhega.co.kr/services/kc-radio-certification"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-gca",
+      "name": "지씨에이코리아 (GCA KOREA)",
+      "legalName": "GCA KOREA",
+      "type": "agency",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 안양시 동안구 시민대로109번길 29, Ace High Tech City 범계 2109호",
+      "phone": "031-360-8180",
+      "altPhone": "010-9127-0454",
+      "email": "forest.lee@gca-kr.com",
+      "website": "http://www.gca-kr.com/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "overseas"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개)",
+      "overseasSupport": false,
+      "testDirect": false,
+      "features": [
+        "국내 KC(전자파·무선·SAR, 전기·생활용품) + 해외 인증 원스톱",
+        "CE·FCC·IC·CCC·TELEC·PSE·RCM 등",
+        "의료기기 인허가·에너지효율·안전인증(KCs)",
+        "Phoenix Testlab 대리"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "http://www.gca-kr.com/bbs/content.php?co_id=privacy",
+        "https://www.gca-global.com/sub06/sub01.php"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-bizmix",
+      "name": "비즈믹스컨설팅",
+      "legalName": "비즈믹스컨설팅",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 용산구 한강대로 366, 9층 (서울지사) / 대전·부산 지사",
+      "phone": "0507-1306-4481",
+      "altPhone": null,
+      "email": "ceo@bizmix.co.kr",
+      "website": "https://www.bizmix.co.kr/",
+      "domains": [
+        "electrical",
+        "battery",
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 무료 진단 후 견적·일정 안내",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "누적 합격 1,000건 이상(홈페이지 표기)",
+        "KATRI 협약(2024년~)",
+        "중국 수입 KC·공장심사·기술문서 대행",
+        "사후관리 1년 보장"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://www.bizmix.co.kr/",
+        "https://bizmix.co.kr/board/중국-수입-kc인증-공장심사와-서류-준비/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전기안전",
+        "배터리(KC62133-2)",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-purpleocean",
+      "name": "퍼플오션인터내셔널(주)",
+      "legalName": "퍼플오션인터내셔널(주)",
+      "type": "agency",
+      "regions": [
+        "chungcheong-etc"
+      ],
+      "address": "부산광역시 중구 중앙대로 63, 부산우체국건물 12층",
+      "phone": "070-4283-5099",
+      "altPhone": null,
+      "email": "customer@po-intl.com",
+      "website": "https://www.purpleocean-intl.com/ko/pages/trade_kc.php",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 인증 종류·제품군에 따라 상이(일반 2주~8주, 수십만~수백만 원 수준 안내)",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "KC인증 + 수입·통관·물류 원스톱",
+        "중국 OEM 단계부터 KC 기준 반영",
+        "안전인증·안전확인·공급자적합성·전자파·어린이제품"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://www.purpleocean-intl.com/ko/pages/trade_kc.php"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "충청·기타"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-startmade",
+      "name": "스타트메이드",
+      "legalName": "스타트메이드",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 성동구 왕십리로 222, 코맥스스타트업타운 1층",
+      "phone": "010-9980-9959",
+      "altPhone": null,
+      "email": "deanpark@greenfrogseoul.com",
+      "website": "https://www.startmade.co.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 공장·OEM 단가조사는 아이템당 55,000원(VAT 포함, 60일 내 발주 시 대행 수수료에서 차감)",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "중국 공장 소싱·검수·수입 대행",
+        "대표가 중국어로 공장 직접 소통·현지 출장 동행",
+        "KC 전파·생활안전·전기용품 인증 대행",
+        "검증된 거래 공장 100+곳"
+      ],
+      "caution": null,
+      "sourceUrls": [
+        "https://www.startmade.co.kr/"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "agency-kontactic",
+      "name": "컨택틱 (Kontactic)",
+      "legalName": "주식회사 아이너프 (Inuf Co., Ltd.)",
+      "type": "agency",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 강남구 강남대로112길 47, 2층 462A호",
+      "phone": "070-8058-9764",
+      "altPhone": null,
+      "email": "contact@kontactic.com",
+      "website": "https://www.kontactic.com/ko/services/kc-certification",
+      "domains": [
+        "radio",
+        "wireless",
+        "electrical",
+        "child-household",
+        "battery"
+      ],
+      "feePublic": false,
+      "feeSummary": "견적 문의(미공개) — 대행 수수료 + 시험·인증·행정 수수료 실비(시험기관 청구서 첨부)",
+      "overseasSupport": true,
+      "testDirect": false,
+      "features": [
+        "해외 브랜드 한국 진출(G2K) 서비스",
+        "전파법 RRA 국내대리인",
+        "KC 인증 + 수입·통관·쿠팡 등록 연계",
+        "관세청장 표창(2021)"
+      ],
+      "caution": "인증서는 신청자 명의 발급 — 수입자/제조사 중 보유 주체 확인 필요",
+      "sourceUrls": [
+        "https://www.kontactic.com/ko/services/kc-certification",
+        "https://www.kontactic.com/ko/contact",
+        "https://www.kontactic.com/ko/services/rra-local-representative"
+      ],
+      "typeLabel": "민간 대행업체",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "전기안전",
+        "어린이·생활용품",
+        "배터리(KC62133-2)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0007",
+      "name": "(주)에스케이테크",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0007",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 남양주시 와부읍 글개울로81번길 88, (월문리)",
+      "phone": "031-576-2204",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.skemc.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0007",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0007"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0013",
+      "name": "(주)원택",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0013",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 광주시 초월읍 진새골길 43-14, (대쌍령리)",
+      "phone": "031-799-9500",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.onetech.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0013",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0013"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0017",
+      "name": "주식회사 비 더블유 에스 텍",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0017",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 모현읍 곡현로480번길 23, BWSTECH (매산리)",
+      "phone": "031-333-5997",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.bws.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0017",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0017"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0019",
+      "name": "(주)에스테크",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0019",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 이천시 마장면 억만리로 140-16, 에스테크 (회억리)",
+      "phone": "031-631-8037",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.estech.co.kr/",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,인도네시아 유선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 인도네시아 유선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0019",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0019"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0022",
+      "name": "㈜이티엘",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0022",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 시흥시 마산로 100, (조남동)",
+      "phone": "02-858-0786",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.etl.re.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "EMC,무선,유선,미국 EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC",
+        "국립전파연구원 지정시험기관 KR0022",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0022"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0023",
+      "name": "(주)한국기술연구소",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0023",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 광주시 도척면 사기소길 58-10, (상림리)",
+      "phone": "031-763-6709",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.emc.re.kr",
+      "domains": [
+        "radio",
+        "wireless"
+      ],
+      "fieldsRaw": "EMC,무선,유선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0023",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0023"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0025",
+      "name": "주식회사 씨티케이",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0025",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 예직로 113 (호동) (113, Yejik-ro, Cheoin-gu, Yongin-si, Gyeonggi-do, 17142, Rep.of Korea)",
+      "phone": "031-339-9970",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.e-ctk.com",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,인도네시아 무선,무선,미국 EMC,미국 무선,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0025",
+        "전자파강도 측정"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0025"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0026",
+      "name": "(주)넴코코리아",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0026",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 유림로 165-51(유방동)",
+      "phone": "031-330-1765",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.nemko.com",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0026",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0026"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0027",
+      "name": "(특)한국전파진흥협회 ICT시험인증센터",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0027",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "인천광역시 연수구 벤처로 82, 한국전파진흥협회 (송도동)",
+      "phone": "032-720-8282",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.rapatcl.or.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0027"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0027"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0032",
+      "name": "주식회사 에이치시티",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0032",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 이천시 마장면 서이천로 578번길 74",
+      "phone": "031-645-6300",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.hct.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas",
+        "electrical",
+        "battery"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,캐나다 유선,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "배터리 시험(전기차·ESS·소형) · 전기용품 안전확인시험기관 지정범위 보유",
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선, 캐나다 유선",
+        "국립전파연구원 지정시험기관 KR0032",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0032"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)",
+        "전기안전",
+        "배터리(KC62133-2)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0033",
+      "name": "구미대학교 산학협력단 전자파센터",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0033",
+      "regions": [
+        "chungcheong-etc"
+      ],
+      "address": "경상북도 구미시 야은로 37, 구미대학교 (부곡동)",
+      "phone": "054-440-1195",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://emc.gumi.ac.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,무선,유선,미국 EMC,미국 무선,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 베트남 EMC, 베트남 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0033",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0033"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "충청·기타"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0034",
+      "name": "(주)디티앤씨",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0034",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 유림로154번길 42",
+      "phone": "031-321-2664",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.dtnc.net",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0034",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0034"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0040",
+      "name": "주식회사 유로핀즈케이씨티엘",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0040",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 수원시 영통구 신원로 65, (신동)",
+      "phone": "031-326-6719",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.kctl.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0040",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0040"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0041",
+      "name": "뷰로베리타스씨피에스코리아테크 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0041",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 화성시 세자로 406번길 28(안녕동,175-20",
+      "phone": "031-222-4251",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.bureauveritas.co.kr/cps/eaw",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0041",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0041"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0045",
+      "name": "(주)유씨에스",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0045",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 안양시 동안구 학의로 268 안양메가밸리 702호",
+      "phone": "1833-5681",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.ucs.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "EMC,전자파강도,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선",
+        "국립전파연구원 지정시험기관 KR0045",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0045"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0049",
+      "name": "주식회사 엘티에이",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0049",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 양지면 송주로 236번길 4",
+      "phone": "031-323-6008",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.ltalab.com",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0049",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0049"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0074",
+      "name": "주식회사 씨에스텍",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0074",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 화성시 만세구 송산면 화성로330번길 7-1, (육일리)",
+      "phone": "031-493-2001",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.cstlab.co.kr",
+      "domains": [
+        "radio",
+        "wireless"
+      ],
+      "fieldsRaw": "EMC,무선,유선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0074",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0074"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0100",
+      "name": "주식회사 케이이에스 (KES Co., Ltd.)",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0100",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 안양시 동안구 시민대로365번길 40 (관양동), 동일테크노타운 3701호 3503호 3002호",
+      "phone": "031-425-6200",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.kes.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0100",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0100"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0140",
+      "name": "(주)이엠씨랩스",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0140",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 이천시 호법면 장자터로 100, (매곡리)",
+      "phone": "031-637-8895",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.emclabs.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0140",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0140"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0144",
+      "name": "(주)스탠다드뱅크",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0144",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 군포시 군포첨단산업2로 48(부곡동)",
+      "phone": "031-393-9394",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.standardbank.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "EMC,전자파강도,무선,SAR,유선,미국 EMC,미국 무선,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 무선, 베트남 EMC, 베트남 무선",
+        "국립전파연구원 지정시험기관 KR0144",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0144"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0146",
+      "name": "(주)지씨엘 (GCL Co., Ltd)",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0146",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 양지면 식송로 27, (식금리)",
+      "phone": "031-337-1800",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.gstl.co.kr",
+      "domains": [
+        "radio",
+        "wireless"
+      ],
+      "fieldsRaw": "EMC,전자파강도,무선,유선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0146",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0146"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0149",
+      "name": "한국정보통신기술협회",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0149",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 성남시 분당구 분당로 47",
+      "phone": "031-780-9219",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.tta.or.kr",
+      "domains": [
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "인도네시아 무선,무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 인도네시아 무선",
+        "국립전파연구원 지정시험기관 KR0149"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0149"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0150",
+      "name": "한국에스지에스(주)",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0150",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 군포시 엘에스로182번길 4",
+      "phone": "031-428-5700",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.sgsgroup.kr/ee",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,무선,SAR,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0150",
+        "전자파강도 측정"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0150"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0151",
+      "name": "데크라코리아 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0151",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 광명시 신기로 20, 유플래닛타워 7층 (일직동)",
+      "phone": "031-338-8837",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.deckra.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0151"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0151"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0153",
+      "name": "(주)제이앤디엘",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0153",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 안양시 동안구 학의로 282, 금강펜테리움IT타워 B동 지하층 113호 (관양동)",
+      "phone": "031-382-2277",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.jndcerti.com",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,유선,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0153",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0153"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0154",
+      "name": "주식회사키코",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0154",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 기흥구 구교동로118번길 30-1, (마북동)",
+      "phone": "031-287-3570",
+      "altPhone": null,
+      "fax": "031-8021-3572",
+      "email": null,
+      "website": "http://www.keyco.co.kr",
+      "domains": [
+        "wireless"
+      ],
+      "fieldsRaw": "무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0154"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0154"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0155",
+      "name": "(주)한국전파시험연구소",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0155",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 화성시 만세구 남양읍 장덕동길 107-25, (장덕리)",
+      "phone": "031-356-7333",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.testlab.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "EMC,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선",
+        "국립전파연구원 지정시험기관 KR0155",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0155"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0157",
+      "name": "(주)엔트리연구원",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0157",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 수원시 권선구 산업로155번길 228-60, (고색동)",
+      "phone": "031-893-0999",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://ntree.or.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,인도네시아 무선,무선,SAR,유선,미국 EMC,미국 무선,미국 SAR,베트남 EMC,베트남 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 베트남 무선, 인도네시아 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0157",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0157"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0159",
+      "name": "티유브이라인란드코리아랩스 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0159",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 모현읍 백옥대로 2182-42, (갈담리)",
+      "phone": "031-322-6767",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.lab-t.net",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0159",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0159"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0160",
+      "name": "주식회사 제이엔엠코리아시험연구원",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0160",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 광주시 곤지암읍 경충대로 135-60",
+      "phone": "031-727-8300",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.the-eng.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0160",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0160"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0161",
+      "name": "유엘코리아 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0161",
+      "regions": [
+        "seoul-incheon"
+      ],
+      "address": "서울특별시 강남구 테헤란로 152, 26층(역삼동, 스타타워)",
+      "phone": "031-337-9900",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://korea.ul.com",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,EMC,전자파강도,무선,SAR,미국 EMC,미국 무선,미국 SAR,베트남 EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 EMC, 미국 SAR, 미국 무선, 베트남 EMC, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0161",
+        "전자파강도 측정"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0161"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "서울·인천"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0162",
+      "name": "주식회사 케이알엘",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0162",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 성남시 중원구 둔촌대로 545, 한라시그마밸리 508호 (상대원동)",
+      "phone": "070-4324-6613",
+      "altPhone": null,
+      "fax": "0303-3440-0612",
+      "email": null,
+      "website": "http://www.krlabs.co.kr",
+      "domains": [
+        "wireless"
+      ],
+      "fieldsRaw": "무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0162"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0162"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0163",
+      "name": "인터텍이티엘셈코 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0163",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 군포시 공단로160번길 3, 인터텍빌딩 (당정동)",
+      "phone": "031-8069-3703",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.intertek.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,인도네시아 무선,무선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 인도네시아 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0163",
+        "전자파강도 측정"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0163"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0165",
+      "name": "주식회사 아이씨알",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0165",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 김포시 양촌읍 황금3로7번길 112, (학운리)",
+      "phone": "02-6351-9002",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.icrqa.com",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0165",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0165"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0167",
+      "name": "재단법인 키엘연구원",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0167",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 부천시 도약로 261, 부천대우테크노파크 A동 403호 (도당동)",
+      "phone": "032-325-7045",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.kiel.re.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,전자파강도,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0167",
+        "전자파강도 측정",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0167"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0168",
+      "name": "주식회사 디에스텍",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0168",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 양지면 중부대로2565번길 25, (제일리)",
+      "phone": "031-336-1798",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.dstechkorea.com",
+      "domains": [
+        "radio",
+        "wireless"
+      ],
+      "fieldsRaw": "EMC,무선,유선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0168",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0168"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0169",
+      "name": "엘레멘트머티리얼즈테크놀러지수원 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0169",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 동부로221번길 5, 시험소 203호 운학2 202(운학동)",
+      "phone": "031-660-7319",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.element.com/kr/locations/asia/suwon",
+      "domains": [
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,캐나다 SAR,전자파강도,SAR,미국 무선,미국 SAR",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 미국 SAR, 미국 무선, 캐나다 SAR, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0169",
+        "전자파강도 측정"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0169"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0170",
+      "name": "재단법인 한국로봇산업진흥원",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0170",
+      "regions": [
+        "chungcheong-etc"
+      ],
+      "address": "대구광역시 북구 노원로 77, (노원동3가)",
+      "phone": "053-210-9663",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "https://kiria.org",
+      "domains": [
+        "radio"
+      ],
+      "fieldsRaw": "EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0170"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0170"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "충청·기타"
+      ],
+      "domainLabels": [
+        "전파·EMC"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0171",
+      "name": "한국광기술원",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0171",
+      "regions": [
+        "chungcheong-etc"
+      ],
+      "address": "전남광주통합특별시 북구 첨단벤처로108번길 9, 한국광기술원 (월출동)",
+      "phone": "062-605-9114",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.kopti.re.kr",
+      "domains": [
+        "radio"
+      ],
+      "fieldsRaw": "EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0171"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0171"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "충청·기타"
+      ],
+      "domainLabels": [
+        "전파·EMC"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0172",
+      "name": "송담인증센터(주)",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0172",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 포곡읍 금어로 419, (금어리)",
+      "phone": "031-333-3220",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.sdcc.kr/ko/home",
+      "domains": [
+        "wireless"
+      ],
+      "fieldsRaw": "무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0172"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0172"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "무선(Wi-Fi·블루투스)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0173",
+      "name": "주식회사 쎄테콤",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0173",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 안양시 동안구 흥안대로 415, 두산벤처다임 221호 (평촌동)",
+      "phone": "031-321-2988",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "http://www.cetecom.kr",
+      "domains": [
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "인도네시아 무선,무선,SAR",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "SAR(인체전자파흡수율) 시험 지정",
+        "해외 지정 분야: 인도네시아 무선",
+        "국립전파연구원 지정시험기관 KR0173"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0173"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0175",
+      "name": "씨에스에이그룹코리아(유)",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0175",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 모현읍 오산로 155, (오산리)",
+      "phone": "010-5542-9550",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "https://www.csagroup.org/ko/",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,미국 EMC,미국 무선,베트남 EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 베트남 EMC, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0175"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0175"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0177",
+      "name": "한국가스안전공사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0177",
+      "regions": [
+        "chungcheong-etc"
+      ],
+      "address": "충청북도 음성군 맹동면 원중로 1390, 한국가스안전공사 (두성리)",
+      "phone": "043-750-1498",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "https://kgs.or.kr",
+      "domains": [
+        "radio"
+      ],
+      "fieldsRaw": "EMC",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "국립전파연구원 지정시험기관 KR0177"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0177"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "충청·기타"
+      ],
+      "domainLabels": [
+        "전파·EMC"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0178",
+      "name": "주식회사 액트",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0178",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 수원시 영통구 창룡대로 260, 광교센트럴비즈타워 920호 (이의동), (시험장 주소) 광주광역시 북구 삼소로 270번길 25 헬스케어로봇실증센터 1층",
+      "phone": "010-4947-6332",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": "https://www.actslab.co.kr",
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,EMC,무선,유선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0178",
+        "유선 설비 시험"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0178"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "lab-kr0179",
+      "name": "엔지티엘코리아 주식회사",
+      "legalName": null,
+      "type": "lab",
+      "designationNo": "KR0179",
+      "regions": [
+        "gyeonggi"
+      ],
+      "address": "경기도 용인시 처인구 모현읍 초하로 52-7, (초부리)",
+      "phone": "031-334-2510",
+      "altPhone": null,
+      "fax": null,
+      "email": null,
+      "website": null,
+      "domains": [
+        "radio",
+        "wireless",
+        "overseas"
+      ],
+      "fieldsRaw": "캐나다 무선,미국 EMC,미국 무선",
+      "feePublic": false,
+      "feeSummary": "시험비 직접 수행 — 수수료는 시험항목·제품 사양에 따라 기관 견적(공개 단가표 확인 안 됨)",
+      "overseasSupport": false,
+      "testDirect": true,
+      "features": [
+        "해외 지정 분야: 미국 EMC, 미국 무선, 캐나다 무선",
+        "국립전파연구원 지정시험기관 KR0179"
+      ],
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "sourceUrls": [
+        "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
+        "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0179"
+      ],
+      "typeLabel": "지정 시험기관",
+      "regionLabels": [
+        "경기"
+      ],
+      "domainLabels": [
+        "전파·EMC",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
+      ],
+      "verifiedAt": "2026-12-23"
+    }
+  ]
+}
