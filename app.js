@@ -99,7 +99,7 @@
     const flags = q.get('flag');
     if (flags) {
       flags.split(',').forEach((f) => {
-        if (['feePublic', 'overseasSupport', 'testDirect'].includes(f)) state.flags.add(f);
+        if (['feePublic', 'overseasSupport', 'testDirect', 'freeConsult'].includes(f)) state.flags.add(f);
       });
     }
     const sort = q.get('sort');
@@ -256,6 +256,10 @@
       p.address, p.phone, p.altPhone, p.email, p.website,
       (p.regionLabels || []).join(' '), (p.domainLabels || []).join(' '),
       p.feeSummary, (p.features || []).join(' '), (p.feeDetail || []).join(' '),
+      p.caution, p.freeConsultationDetail, p.durationSummary, p.durationDetail, p.businessHours,
+      (p.handledItems || []).join(' '), (p.quoteForms || []).map((f) => f.label).join(' '),
+      p.kakao ? '카카오톡 카톡 ' + (p.kakao.label || '') : '',
+      p.freeConsultation === true ? '무료 사전상담 무료상담 무료 진단' : '',
     ].filter(Boolean).join(' ').toLowerCase();
   }
 
@@ -268,6 +272,7 @@
       if (state.flags.has('feePublic') && !p.feePublic) return false;
       if (state.flags.has('overseasSupport') && !p.overseasSupport) return false;
       if (state.flags.has('testDirect') && !p.testDirect) return false;
+      if (state.flags.has('freeConsult') && p.freeConsultation !== true) return false;
       if (tokens.length && !tokens.every((t) => p._hay.includes(t))) return false;
       return true;
     });
@@ -323,6 +328,7 @@
     if (state.flags.has('feePublic')) parts.push('대행비 공개');
     if (state.flags.has('overseasSupport')) parts.push('해외·중국 공장 소통');
     if (state.flags.has('testDirect')) parts.push('시험비 직접 수행');
+    if (state.flags.has('freeConsult')) parts.push('무료 사전상담 가능');
     if (state.q.trim()) parts.push('검색: “' + state.q.trim() + '”');
     return parts.length ? '— ' + parts.join(' · ') : '';
   }
@@ -344,6 +350,8 @@
     const feature = (p.features || []).slice(0, 2).join(' · ');
     const web = safeUrl(p.website);
     const reg = p.designationNo ? `<span class="badge badge-reg" title="지정번호">${esc(p.designationNo)}</span>` : '';
+    const freeBadge = p.freeConsultation === true ? '<span class="badge badge-free" title="공식 홈페이지에 무료 사전상담·진단 명시">무료 사전상담</span>' : '';
+    const durRow = p.durationSummary ? `<div class="p-meta-row"><span class="ico">◷</span><span>예상 소요 ${esc(p.durationSummary)}</span></div>` : '';
     return `
       <article class="p-card" data-card="${esc(p.id)}">
         <div class="p-card-top">
@@ -351,12 +359,14 @@
           <span class="badge badge-region">${esc(region)}</span>
           ${reg}
           ${feeBadgeHtml(p)}
+          ${freeBadge}
         </div>
         <h3 class="p-name">${esc(p.name)}</h3>
         ${p.legalName ? `<p class="p-legal">${esc(p.legalName)}</p>` : ''}
         <div class="p-meta">
           <div class="p-meta-row"><span class="ico">☎</span><span>${esc(p.phone || '전화 미표기')}</span></div>
           <div class="p-meta-row"><span class="ico">⌖</span><span title="${esc(p.address)}">${esc(p.address)}</span></div>
+          ${durRow}
         </div>
         <div class="p-tags">${tags}${more}</div>
         <p class="p-feature">${esc(feature)}</p>
@@ -392,6 +402,8 @@
     lastFocus = document.activeElement;
     const tel = telHref(p.phone);
     const web = safeUrl(p.website);
+    const altWeb = safeUrl(p.altWebsite);
+    const isAgency = p.type === 'agency';
     const domains = p.domains.map((d) => `<span class="tag tag-highlight">${esc(p.domainLabels[p.domains.indexOf(d)] || DOMAIN_TAG[d])}</span>`).join('');
 
     const feeBlock = p.feePublic
@@ -402,6 +414,44 @@
     const rraInfo = p.designationNo
       ? `<div class="m-info"><div class="k">지정번호</div><div class="v">${esc(p.designationNo)}</div></div>` +
         (p.fieldsRaw ? `<div class="m-info wide"><div class="k">RRA 지정 분야</div><div class="v">${esc(p.fieldsRaw)}</div></div>` : '')
+      : '';
+
+    const agencyInfo = isAgency ? `
+        <div class="m-info">
+          <div class="k">예상 소요기간</div>
+          <div class="v">${p.durationSummary ? esc(p.durationSummary) : '<span style="color:var(--muted);font-weight:600">공개 자료 없음 — 문의 필요</span>'}</div>
+        </div>
+        <div class="m-info">
+          <div class="k">무료 사전상담</div>
+          <div class="v">${p.freeConsultation === true ? '<span class="badge badge-free">무료 사전상담 가능</span>' : '<span style="color:var(--muted);font-weight:600">무료 상담 문구 미확인</span>'}</div>
+        </div>
+        ${p.durationDetail || p.freeConsultationDetail ? `<div class="m-info wide"><div class="k">상담·기간 상세</div><div class="v" style="font-weight:500;font-size:12.5px">
+          ${p.durationDetail ? `<div><strong>소요기간</strong> — ${esc(p.durationDetail)}</div>` : ''}
+          ${p.freeConsultationDetail ? `<div style="margin-top:4px"><strong>무료 상담</strong> — ${esc(p.freeConsultationDetail)}</div>` : ''}
+          ${p.businessHours ? `<div style="margin-top:4px"><strong>업무시간</strong> — ${esc(p.businessHours)}</div>` : ''}
+        </div></div>` : ''}` : '';
+
+    const channelBtns = [];
+    if (isAgency) {
+      (p.quoteForms || []).forEach((f, i) => {
+        const u = safeUrl(f.url);
+        if (u) channelBtns.push(`<a class="ch-btn${i === 0 ? ' primary' : ''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(f.label || '견적 문의')} ↗</a>`);
+      });
+      const kUrl = safeUrl(p.kakao?.url);
+      if (kUrl) channelBtns.push(`<a class="ch-btn" href="${esc(kUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.kakao.label || '카카오톡 상담')} ↗</a>`);
+      if (p.email) channelBtns.push(`<a class="ch-btn" href="mailto:${esc(p.email)}">이메일 문의</a>`);
+      if (tel) channelBtns.push(`<a class="ch-btn" href="${esc(tel)}">전화 걸기</a>`);
+    }
+    const channelsBlock = channelBtns.length
+      ? `<div class="m-section"><h4>공식 문의 채널 바로가기</h4><div class="m-channels">${channelBtns.join('')}</div></div>`
+      : '';
+
+    const handledBlock = (p.handledItems || []).length
+      ? `<div class="m-section"><h4>확인된 취급 품목·강점</h4><ul class="m-features">${p.handledItems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`
+      : '';
+
+    const altWebLine = altWeb && p.altWebsite
+      ? `<br><small style="color:var(--muted);font-weight:600"><a href="${esc(altWeb)}" target="_blank" rel="noopener noreferrer">${esc(p.altWebsiteLabel || '대체 공식 사이트')} ↗</a></small>`
       : '';
 
     const sources = (p.sourceUrls || []).map((u) => {
@@ -416,6 +466,7 @@
         <span class="badge badge-${p.type}">${esc(TYPE_SHORT[p.type])}</span>
         ${p.regionLabels.map((r) => `<span class="badge badge-region">${esc(r)}</span>`).join('')}
         ${feeBadgeHtml(p)}
+        ${p.freeConsultation === true ? '<span class="badge badge-free">무료 사전상담</span>' : ''}
       </div>
       <h2 class="m-title" id="modalTitle">${esc(p.name)}</h2>
       ${p.legalName ? `<p class="m-legal">법인·상호: ${esc(p.legalName)}</p>` : ''}
@@ -436,19 +487,24 @@
         </div>
         <div class="m-info">
           <div class="k">공식 홈페이지</div>
-          <div class="v">${web ? `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(p.website)} ↗</a>` : '—'}</div>
+          <div class="v">${web ? `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(p.website)} ↗</a>` : '—'}${altWebLine}</div>
         </div>
         <div class="m-info">
           <div class="k">확인일</div>
           <div class="v">${esc(p.verifiedAt)} <small style="color:var(--muted);font-weight:500">(공식 페이지 기준)</small></div>
         </div>
+        ${agencyInfo}
         ${rraInfo}
       </div>
+
+      ${channelsBlock}
 
       <div class="m-section">
         <h4>취급 분야</h4>
         <div class="m-tags">${domains}</div>
       </div>
+
+      ${handledBlock}
 
       <div class="m-section">
         <h4>비용 정보</h4>
@@ -470,7 +526,8 @@
       <div class="m-foot">
         <span>전화·주소·비용은 변동될 수 있으니 계약 전 공식 페이지에서 재확인하세요.</span>
         <div class="m-actions">
-          ${tel ? `<a class="btn btn-primary" href="${esc(tel)}">전화 걸기</a>` : ''}
+          ${isAgency ? `<a class="btn btn-primary" href="quote.html?agency=${encodeURIComponent(p.id)}#visitor">무료 견적·매칭 요청 →</a>` : ''}
+          ${tel ? `<a class="btn ${isAgency ? '' : 'btn-primary'}" style="${isAgency ? 'color:var(--ink);border-color:var(--line);background:#fff' : ''}" href="${esc(tel)}">전화 걸기</a>` : ''}
           ${web ? `<a class="btn btn-ghost" style="color:var(--ink);border-color:var(--line);background:#fff" href="${esc(web)}" target="_blank" rel="noopener noreferrer">홈페이지 바로가기 ↗</a>` : ''}
         </div>
       </div>

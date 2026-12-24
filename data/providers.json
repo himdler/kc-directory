@@ -12,7 +12,9 @@
       "overseasSupport": 10,
       "testDirect": 52,
       "rraTotalRows": 53,
-      "rraExcludedInhouse": 4
+      "rraExcludedInhouse": 4,
+      "freeConsultation": 8,
+      "durationPublic": 6
     },
     "rraExcluded": [
       {
@@ -61,7 +63,8 @@
       "공식 안전인증기관 7곳: 국가기술표준원 전기용품·생활용품·어린이제품 안전인증기관 목록(kats.go.kr)에서 확인.",
       "민간 대행업체 19곳: 각 업체 공식 홈페이지에서 전화·주소·취급 분야를 직접 확인. 대행비가 공개된 곳은 LooKC·일 잘하는 도깨비 인증연구소·해봄관세사무소 3곳이며 나머지는 \"견적 문의(미공개)\"로 표기.",
       "모든 항목의 확인일은 2026-12-23. 전화번호·주소·홈페이지는 변동될 수 있으므로 계약 전 공식 페이지에서 재확인 필요.",
-      "수집 데이터는 공개 웹/공공기관 목록만 사용했으며 유료 API·비용 발생 서비스는 사용하지 않음."
+      "수집 데이터는 공개 웹/공공기관 목록만 사용했으며 유료 API·비용 발생 서비스는 사용하지 않음.",
+      "민간 대행업체 19곳은 2026-12-24 각 공식 홈페이지에서 취급 품목·강점, 무료 사전상담 여부, 예상 소요기간, 공식 카카오톡·견적 폼·이메일 채널을 추가 확인해 보강했습니다. 고정 대행비 단가표 공개 3곳(룩케이씨·일 잘하는 도깨비·해봄관세사무소), 무료 사전상담 명시 8곳, 구체적 소요기간·법정 처리기간 공개 7곳입니다. 대상 기관(시험기관·공식 안전인증기관)은 2026-12-23 기준 데이터입니다."
     ],
     "sources": [
       {
@@ -130,7 +133,8 @@
           "url": "https://haebomcustoms.co.kr/kc-certification"
         }
       ]
-    }
+    },
+    "agencyEnrichedAt": "2026-12-24"
   },
   "providers": [
     {
@@ -504,7 +508,9 @@
         "어린이제품: 공급자적합성확인·안전확인 150,000원 · 안전인증/복합 200,000원",
         "생활용품: 안전확인·공급자적합성확인·안전기준준수 200,000원 · 안전인증/복합 250,000원",
         "에너지소비효율등급 300,000원 · 대기전력저감프로그램 300,000원",
-        "시험비는 시험기관 청구 금액 그대로 실비(협약 시험기관 일반의뢰시험 최대 50% 할인)"
+        "시험비는 시험기관 청구 금액 그대로 실비(협약 시험기관 일반의뢰시험 최대 50% 할인)",
+        "생활화학제품 안전확인: 대표제품 200,000원 · 파생모델 추가 10,000원/건 · 변경신고 150,000원 · 양도양수 200,000원",
+        "성능평가(신뢰성시험): 고정 기술기준 적용 150,000원 · 의뢰자 제시방법/R&D 성과평가 상담 필요"
       ],
       "overseasSupport": true,
       "testDirect": false,
@@ -512,12 +518,18 @@
         "대행비 고정·시험비 실비 분리 공개",
         "2015년부터 누적 3,000건 이상 인증 프로젝트",
         "해외 제조사 직접 컨택",
-        "LooKC 인증 검색·크롬 익스텐션 운영"
+        "LooKC 인증 검색·크롬 익스텐션 운영",
+        "생활화학제품 안전확인",
+        "식품용 기구·용기·포장·위생용품 검사(협약 관세사 연계)",
+        "에너지관리제도",
+        "성능평가(신뢰성시험)"
       ],
       "caution": "무선·대형·복합기기, 복수 인증 필요 시 추가 비용 발생(사전 안내)",
       "sourceUrls": [
         "https://guide.lookc.im/agency/price-table",
-        "https://guide.lookc.im/about/company"
+        "https://guide.lookc.im/about/company",
+        "https://guide.lookc.im/agency",
+        "https://guide.lookc.im/agency/service-scope"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -530,7 +542,24 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구는 확인되지 않음. 사이트 우측 하단 채팅 상담(Channel.io), 전화, 이메일로 견적 문의 가능.",
+      "durationSummary": null,
+      "durationDetail": "평균 소요기간 수치는 미공개. '소요 기간은 제품과 조건(무선·복합 기능, 해외 제조사 서류, 부적합 보완·재시험, 시험기관 대기)에 따라 달라지며, 제품 정보를 주시면 예상 기간을 안내'한다고 안내.",
+      "handledItems": [
+        "적합성평가(전파인증): 적합인증·적합등록·잠정인증·자기적합확인",
+        "전기용품(안전인증·안전확인·공급자적합성확인)",
+        "에너지관리제도(에너지소비효율등급·대기전력저감프로그램)",
+        "생활용품(안전인증·안전확인·공급자적합성확인·안전기준준수)",
+        "어린이제품(안전인증·안전확인·공급자적합성확인)",
+        "생활화학제품 안전확인(승인 포함 제도 안내)",
+        "식품용 기구·용기·포장 검사 및 위생용품 검사(협약 관세사 연계)",
+        "성능평가(신뢰성시험: 유해물질, IP 방수·방진, 하중, 재질, 라돈, 항균, 자외선·블루라이트 차단 등)",
+        "해외인증: CE(유럽), FCC(미국), PSE(일본) 등"
+      ],
+      "kakao": null,
+      "quoteForms": []
     },
     {
       "id": "agency-kcr",
@@ -561,12 +590,16 @@
         "KC 전자파·전기안전·어린이·생활용품 + CE/FCC/TELEC/CCC 등 20+ 인증",
         "해외 제조자를 위한 국내 대리인 서비스",
         "누적 5,000건 이상 프로젝트(2025년까지)",
-        "2차 배터리 KC 62133-2 안내(셀·팩, 9~12주)"
+        "2차 배터리 KC 62133-2 안내(셀·팩, 9~12주)",
+        "신뢰성시험(IPXX·고온저온·염수분무·진동)",
+        "ISO 9001·CA인증",
+        "정부지원사업(수출기회 바우처·해외규격인증획득지원·혁신바우처)"
       ],
       "caution": "배터리 셀·팩 샘플 수·CB 성적서 보유 여부에 따라 비용·기간 변동",
       "sourceUrls": [
         "https://www.kcrlab.co.kr/",
-        "https://www.kcrlab.co.kr/2차-배터리-kc인증-안내-kc-certification-for-secondary-battery-2/"
+        "https://www.kcrlab.co.kr/2차-배터리-kc인증-안내-kc-certification-for-secondary-battery-2/",
+        "https://www.kcrlab.co.kr/customer-service/quote/"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -580,7 +613,28 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 홈페이지 견적문의 게시판과 전화·이메일 상담 운영.",
+      "durationSummary": null,
+      "durationDetail": "2차 배터리 전기안전확인 소요기간 9~12주(2021-12-15 게시물). 일반 KC 평균 소요기간은 미공개.",
+      "handledItems": [
+        "KC 방송통신기자재(전자파): 적합인증·적합등록·자기적합확인",
+        "KC 전기안전: 안전인증·안전확인·공급자적합성확인",
+        "KC 어린이제품",
+        "안전확인대상 생활화학제품",
+        "2차 배터리 KC(전기안전확인): 단전지(CELL)·전지(PACK) 시험, CB/IEC 62133-2:2017 대체 가능",
+        "해외인증 20종 이상: CE(EMCD·RED·LVD·RoHS·Toy·E-MARK), FCC, 캐나다 ISED, 베트남 CR, 대만 BSMI, 필리핀 NTC, 인도 BIS, 일본 PSE·TELEC·VCCI, 중국 CCC·CQC·SRRC, 브라질 ANATEL 등",
+        "신뢰성시험: 방수방진(IPXX), 고온·저온, 염수분무, 진동, CA인증, ISO 9001",
+        "정부지원사업: 수출기회 바우처, 해외규격인증획득지원사업, 혁신바우처"
+      ],
+      "kakao": null,
+      "quoteForms": [
+        {
+          "label": "견적 문의 게시판",
+          "url": "https://www.kcrlab.co.kr/customer-service/quote/"
+        }
+      ]
     },
     {
       "id": "agency-1kc",
@@ -611,11 +665,14 @@
         "배터리 KC62133-2·전자파·무선·안전인증 전문",
         "중국·일본 제조사 대응(중문·영문 기술자료 검토)",
         "KTL·KTR·KTC 시험소 직접 대응",
-        "15년+ 인증 실무 경험 · 1KC봇 운영"
+        "15년+ 인증 실무 경험 · 1KC봇 운영",
+        "평균 소요기간 2주~12주 안내",
+        "1KC봇 24시간 자동 인증 판단·예상 견적"
       ],
       "caution": "1KC봇 안내는 1차 상담이며 최종 인증 범위·견적은 담당자 확인",
       "sourceUrls": [
-        "https://1kc.kr/"
+        "https://1kc.kr/",
+        "https://pf.kakao.com/_rPinX/chat"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -629,7 +686,24 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "무료 초기 상담·무료 상담 신청 명시. 1KC봇이 24시간 제품 정보 기반 예상 비용·기간 자동 안내(1차 상담).",
+      "durationSummary": "2주~12주",
+      "durationDetail": "FAQ: '제품 종류와 인증 항목에 따라 다르지만 일반적으로 2주~12주 정도 소요됩니다.' CB 인증서·시험성적서가 있으면 일부 안전시험 면제 또는 기간 단축 가능.",
+      "handledItems": [
+        "KC 인증: 전기용품·생활용품·어린이제품",
+        "배터리 KC62133-2(리튬이온·리튬폴리머 셀·팩)",
+        "전자파 인증(EMC 적합등록)",
+        "무선 인증(블루투스·와이파이·LTE·지그비)",
+        "해외 인증: CE·FCC·CB 등 수출 지원",
+        "수입·수출 제품 상담 및 변경·파생모델 상담"
+      ],
+      "kakao": {
+        "label": "카카오톡 채널",
+        "url": "https://pf.kakao.com/_rPinX/chat"
+      },
+      "quoteForms": []
     },
     {
       "id": "agency-kcta",
@@ -647,7 +721,9 @@
       "domains": [
         "radio",
         "electrical",
-        "child-household"
+        "child-household",
+        "wireless",
+        "overseas"
       ],
       "feePublic": false,
       "feeSummary": "견적 문의(미공개) — 제품 사양에 따라 비용·일정 상이",
@@ -657,9 +733,12 @@
         "KC인증 대행 전문(전기·전자제품, 어린이제품, 생활화학제품)",
         "누적 인증 4,000건 이상(홈페이지 표기)",
         "경력 29년 대표 직접 상담",
-        "SBS 고수열전 출연"
+        "SBS 고수열전 출연",
+        "해외인증 CE(유럽)·FCC(미국)·VCCI(일본)",
+        "안전확인대상 생활화학제품(환경부 신고)",
+        "평균 기간 20% 단축 표기(절대 기간 미공개)"
       ],
-      "caution": "kct21.co.kr의 한국인증기술원(KCT)과 이름이 같은 별개 업체",
+      "caution": "kct21.co.kr의 한국인증기술원(KCT)과 이름이 같은 별개 업체.",
       "sourceUrls": [
         "https://kcta.kr/",
         "http://kcta.kr/bbs/content.php?co_id=company",
@@ -672,9 +751,33 @@
       "domainLabels": [
         "전파·EMC",
         "전기안전",
-        "어린이·생활용품"
+        "어린이·생활용품",
+        "무선(Wi-Fi·블루투스)",
+        "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "홈페이지에 '[카톡 무료 상담] ID: jaein72' 명시. 온라인문의 게시판 운영.",
+      "durationSummary": null,
+      "durationDetail": "절대 평균 소요기간은 미공개. 홈페이지에 '평균 기간 20% 단축'·'시험기관 직접 대응 → 인증기간 단축' 표기.",
+      "handledItems": [
+        "적합성평가인증(KC인증)",
+        "전기용품 및 생활용품 안전인증(안전인증·자율안전확인·공급자적합성)",
+        "어린이제품 안전인증",
+        "안전확인대상 생활화학제품(환경부 신고)",
+        "신뢰성시험",
+        "해외인증: 유럽 CE·RoHS, 미국 FCC, 일본 VCCI"
+      ],
+      "kakao": {
+        "label": "카카오톡 오픈채팅",
+        "url": "https://open.kakao.com/o/sj3OQTfg"
+      },
+      "quoteForms": [
+        {
+          "label": "온라인문의",
+          "url": "https://kcta.kr/bbs/board.php?bo_table=order"
+        }
+      ]
     },
     {
       "id": "agency-certinara",
@@ -704,12 +807,16 @@
         "KC 전자파적합성평가·전기용품·생활용품·어린이제품·생활화학·에너지관리",
         "해외인증·신뢰성 시험·디버깅",
         "인증나라 앱 운영",
-        "대표 김진욱"
+        "대표 김진욱",
+        "KC 에너지관리제도(소비효율표시등급·고효율인증·대기전력저감)",
+        "FAQ 게시판 운영(장신구·침구·마스크·시계줄 등 생활/어린이 품목)"
       ],
-      "caution": null,
+      "caution": "공개 단가표 없음 — 품목별 견적 문의 필요.",
       "sourceUrls": [
         "https://www.certinara.co.kr/",
-        "https://certinara.com/"
+        "https://certinara.com/",
+        "https://www.certinara.co.kr/16",
+        "https://pf.kakao.com/_BKnMs"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -722,7 +829,35 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 온라인 견적 문의·이메일 견적 문의·카카오톡 1:1 문의 운영.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음.",
+      "handledItems": [
+        "KC 전자파적합성평가: 적합인증·적합등록·잠정인증",
+        "KC 전기용품: 안전인증·안전확인·공급자적합성확인",
+        "KC 생활용품: 안전인증·안전확인·공급자적합성확인·안전기준준수",
+        "KC 어린이제품: 안전인증·안전확인·공급자적합성확인",
+        "생활화학제품: 안전확인",
+        "KC 에너지관리제도: 소비효율표시등급·고효율인증·대기전력저감프로그램",
+        "해외인증, 신뢰성시험, 디버깅",
+        "FAQ에서 접촉성 금속 장신구, 침구 라벨·제조연월 표시, 모자 케어라벨, 성인용 면 마스크, 가죽 시계줄 등 생활·어린이 섬유·잡화 품목 상담 확인"
+      ],
+      "kakao": {
+        "label": "카카오톡 1:1 문의",
+        "url": "https://pf.kakao.com/_BKnMs"
+      },
+      "quoteForms": [
+        {
+          "label": "온라인 견적 문의",
+          "url": "https://www.certinara.co.kr/59"
+        },
+        {
+          "label": "이메일 견적 문의",
+          "url": "https://www.certinara.co.kr/58"
+        }
+      ]
     },
     {
       "id": "agency-1dokb",
@@ -744,13 +879,15 @@
         "child-household"
       ],
       "feePublic": true,
-      "feeSummary": "표준수수료 공개(VAT 별도, 검사비 미포함): 전파인증 대행 패키지 298,000원 / 전기인증 대행 패키지 598,000원 / 부가신고(변경·동일모델 추가 등) 19,800원 / 공장심사 상담 필요",
+      "feeSummary": "표준수수료 공개(VAT 별도, 검사비 미포함): 전파인증 대행 패키지 298,000원 / 전기인증 대행 패키지 598,000원 / 어린이제품 98,000원~128,000원 / 생활용품 198,000원~298,000원 / 부가신고 19,800원~ / 공장심사 상담 필요",
       "feeDetail": [
         "전파인증 대행 패키지(검사+신고): 298,000원",
         "전기인증 대행 패키지(검사+신고): 598,000원",
         "부가신고 패키지(변경·동일모델 추가 등): 19,800원",
         "공장심사 대행 패키지: 상담 필요",
-        "검사비(시험소 수수료) 미포함 · VAT 별도"
+        "검사비(시험소 수수료) 미포함 · VAT 별도",
+        "어린이제품: 부가신고 19,800원~ · 단순제품 98,000원~ · 복합제품 128,000원~ · 고위험제품 상담 필요",
+        "생활용품: 부가신고 19,800원~49,800원 · 일반제품 198,000원~ · 복합제품 298,000원~ · 고위험제품 상담 필요"
       ],
       "overseasSupport": false,
       "testDirect": false,
@@ -758,12 +895,19 @@
         "표준수수료 정책 공개",
         "365일 24시간 전국 유선상담",
         "중복검사 면제·파생신고 가능성 검토",
-        "설명서·표시사항 제작 가이드"
+        "설명서·표시사항 제작 가이드",
+        "어린이제품·생활용품 표준수수료 공개",
+        "에너지관리법(에너지효율·대기전력)",
+        "화학제품안전법(생활화학제품)·화학물질확인명세서",
+        "365일 24시간 무료 유선·카톡 상담",
+        "자동 진행 알리미 v2.0"
       ],
       "caution": "고위험 제품(공장심사 대상)은 품질문서·규모·위치에 따라 추가 비용",
       "sourceUrls": [
         "https://www.1dokb.com/kc-electronics-home",
-        "https://www.1dokb.com/"
+        "https://www.1dokb.com/",
+        "https://www.1dokb.com/kc-children-home",
+        "https://www.1dokb.com/kc-dailysupplies-home"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -775,7 +919,31 @@
         "전기안전",
         "어린이·생활용품"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "고객센터 031-339-9711(무료), 365일 24시 전국 유선상담·카카오톡 상담 가능 명시.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음. 제품별 상담 안내.",
+      "handledItems": [
+        "전파인증(적합성평가) 대행 패키지",
+        "전기용품 KC 안전인증·안전확인·공급자적합성확인·전자파적합성",
+        "어린이제품 KC 안전인증·안전확인·공급자적합성확인",
+        "생활용품 KC 안전인증·안전확인·공급자적합성확인·안전기준준수",
+        "에너지관리법: 에너지효율·대기전력",
+        "화학제품안전법: 안전확인대상 생활화학제품 적합확인신고",
+        "화학물질관리법: 화학물질확인명세서 제출"
+      ],
+      "kakao": {
+        "label": "카카오톡 상담",
+        "url": "http://pf.kakao.com/_exoxawb/chat"
+      },
+      "quoteForms": [
+        {
+          "label": "연락처 남기기(견적문의)",
+          "url": "https://www.1dokb.com/leavingacontact"
+        }
+      ],
+      "businessHours": "365일 24시간 전국 유선·카카오톡 상담(홈페이지 표기)"
     },
     {
       "id": "agency-haebom",
@@ -809,11 +977,16 @@
         "관세사 15년 경력(대표 김나리)",
         "인증 면제 요건(연구·전시·샘플) 검토 특화",
         "HS-CODE·통관 연계",
-        "어린이제품·생활용품 통합 관리"
+        "어린이제품·생활용품 통합 관리",
+        "5분 이내 간단한 전화 문의 무료",
+        "KC인증 대상 판정 가이드·면제 체크리스트 PDF 무료 제공",
+        "전안법·전파법 인증 면제확인",
+        "보세구역 라벨 보수 연계"
       ],
       "caution": "시험비·기관 수수료는 별도이며, 관세사 서류 대행 중심 단가임",
       "sourceUrls": [
-        "https://haebomcustoms.co.kr/kc-certification"
+        "https://haebomcustoms.co.kr/kc-certification",
+        "https://haebomcustoms.co.kr/main"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -824,7 +997,29 @@
         "전기안전",
         "어린이·생활용품"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "비용 안내 페이지에 '간단한 전화 문의(5분 이내) 비용 없음' 명시. KC인증 대상 판정 가이드·면제 체크리스트 PDF 무료 제공. 일반 견적·컨설팅은 별도.",
+      "durationSummary": null,
+      "durationDetail": "KC 인증 평균 소요기간은 미공개. '소요기간은 필요한 서류가 모두 갖춰진 날부터 계산'한다고 안내. 비용 페이지 최종 업데이트 2026-12-08.",
+      "handledItems": [
+        "전기·전파·어린이제품 KC인증 대행(전안법·전파법·어린이제품법)",
+        "KC 인증 대상 정밀 판정 및 인증 면제 요건 검토(연구·전시·샘플 등)",
+        "전파법 면제확인·전안법 면제확인",
+        "HS-CODE 매칭·통관 연계·보세구역 라벨 보수 연계",
+        "어린이제품·생활용품 통합 관리",
+        "비용 안내 페이지에서 식약처 신고(식품·기구용기·위생용품), 화장품, 사료, 생활화학제품, 검역 업무도 확인"
+      ],
+      "kakao": {
+        "label": "카카오상담",
+        "url": "http://pf.kakao.com/_yxaPnK"
+      },
+      "quoteForms": [
+        {
+          "label": "상담신청(홈페이지)",
+          "url": "https://haebomcustoms.co.kr/main"
+        }
+      ]
     },
     {
       "id": "agency-rapa",
@@ -853,11 +1048,16 @@
       "features": [
         "KC 전자파·전기·생활·어린이·생활화학·에너지",
         "의료기기·의약외품·화장품·가스용품 등 기타 인증",
-        "CE·FCC·TELEC·CCC 해외인증 지원"
+        "CE·FCC·TELEC·CCC 해외인증 지원",
+        "FAQ에서 KC 인증 소요기간 보통 1~4주·비용 수십만~수백만 원 안내",
+        "의료기기·의약외품·화장품·가스용품 등 기타 KC",
+        "에너지관리제도"
       ],
-      "caution": null,
+      "caution": "공개 단가표 없음 — 품목별 견적 문의 필요. 사이트 내 카카오톡 링크 2개 운영.",
       "sourceUrls": [
-        "https://rapa.co.kr/"
+        "https://rapa.co.kr/",
+        "https://rapa.co.kr/bbs/faq.php",
+        "https://rapa.co.kr/theme/rapa/html/formmail/inquiry.php"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -870,7 +1070,32 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구는 확인되지 않음. 온라인문의 폼·전화·이메일·카카오톡 상담 운영.",
+      "durationSummary": "1~4주",
+      "durationDetail": "FAQ: '제품에 따라 다르며 보통 1~4주 정도 소요됩니다. 복잡한 제품은 더 걸릴 수 있습니다.'",
+      "handledItems": [
+        "KC 전자파적합성평가: 적합인증·적합등록·잠정인증",
+        "KC 전기용품: 안전인증·안전확인·공급자적합성확인",
+        "KC 생활용품: 안전인증·안전확인·공급자적합성확인·안전기준준수",
+        "KC 어린이제품: 안전인증·안전확인·공급자적합성확인",
+        "KC 생활화학제품(환경부 지정·고시 제품)",
+        "KC 에너지관리제도: 에너지소비효율등급표시제도·고효율에너지기자재인증제도·대기전력저감프로그램",
+        "기타 KC: 의료기기·의약외품·화장품·가스용품·위생안전 관련",
+        "해외인증: CE, FCC, 일본 MIC(TELEC), 중국 CCC"
+      ],
+      "kakao": {
+        "label": "카카오톡 채널(푸터)",
+        "url": "https://pf.kakao.com/_PqxlNn/chat"
+      },
+      "quoteForms": [
+        {
+          "label": "온라인문의",
+          "url": "https://rapa.co.kr/theme/rapa/html/formmail/inquiry.php"
+        }
+      ],
+      "businessHours": "월~금 09:00~18:00 (주말·공휴일 휴무)"
     },
     {
       "id": "agency-hmkc",
@@ -899,11 +1124,18 @@
       "features": [
         "KC 안전인증·안전확인·공급자적합성",
         "KC 전파인증",
-        "유럽·미주·아시아 해외인증 토탈 컨설팅"
+        "유럽·미주·아시아 해외인증 토탈 컨설팅",
+        "EMC 디버깅 솔루션 제공",
+        "무선 EMC 시험용 JIG 보드 제작(BT·Wi-Fi·RF)",
+        "어린이제품·생활용품 KC 및 에너지·환경마크 인증"
       ],
-      "caution": null,
+      "caution": "페이지 표기 전화(02-6204-0990)와 상단 tel 링크(02-2088-2249)가 불일치 — 연결 전 확인 필요. 공개 단가표 없음.",
       "sourceUrls": [
-        "https://www.hmkc.kr/"
+        "https://www.hmkc.kr/",
+        "https://www.hmkc.kr/sub/sub0102.php",
+        "https://www.hmkc.kr/sub/sub05.php",
+        "http://pf.kakao.com/_ucTxls",
+        "https://talk.naver.com/W4ODTI"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -916,7 +1148,30 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 견적문의 게시판·카카오톡·네이버 톡톡·전화·이메일 상담 운영.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음.",
+      "handledItems": [
+        "국내 KC: 전기용품 안전인증·안전확인·공급자적합성확인",
+        "국내 KC: 생활용품 안전인증·안전확인·공급자적합성확인",
+        "국내 KC: 전자파적합등록·전자파적합인증(EMC·무선 Bluetooth/Wi-Fi/RF 시험 안내)",
+        "국내 KC: 어린이제품 안전인증·안전확인·공급자적합성확인",
+        "에너지 인증(배터리, 고효율 등), 환경마크 인증(환경부)",
+        "해외: CE(LVD·EMC·RoHS), NRTL(UL·TUV·MET 등), FCC, CCC, NMPA, TELEC, PSE",
+        "EMC 부적합 디버깅 솔루션, 무선 EMC 시험용 JIG 보드 제작(BT·Wi-Fi·RF)"
+      ],
+      "kakao": {
+        "label": "카카오톡 상담",
+        "url": "http://pf.kakao.com/_ucTxls"
+      },
+      "quoteForms": [
+        {
+          "label": "견적문의",
+          "url": "https://www.hmkc.kr/sub/sub05.php"
+        }
+      ]
     },
     {
       "id": "agency-h2b",
@@ -945,13 +1200,18 @@
         "중국 수입 전문 플랫폼 — 대표 직접 컨설팅",
         "KC 전자파·전기용품·생활용품·어린이제품",
         "중국 공장 소싱·수입·통관 원스톱",
-        "2021년 청년창업사관학교 선정"
+        "2021년 청년창업사관학교 선정",
+        "청년창업사관학교 11기 선정(2021)",
+        "2022년 연매출 13억 원·누적고객 1만 명(홈페이지 표기)",
+        "자사 명의 수입 후 세금계산서 발행",
+        "KC배터리 수배·KC안전인증 사례"
       ],
       "caution": "주소는 공공 사업자등록정보 기준(2026-12-23 조회)",
       "sourceUrls": [
         "https://www.h2bkorea.com/kc",
         "https://www.h2bkorea.com/",
-        "https://bizwiki.co.kr/biz/3638602242"
+        "https://bizwiki.co.kr/biz/3638602242",
+        "http://pf.kakao.com/_xexdQHG"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -963,7 +1223,24 @@
         "어린이·생활용품",
         "배터리(KC62133-2)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 홈페이지 상담 페이지와 전화·이메일·카카오톡 연결.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음.",
+      "handledItems": [
+        "KC 전자파적합성평가",
+        "KC 전기용품",
+        "KC 생활용품",
+        "KC 어린이제품",
+        "메인페이지 사례에서 KC안전인증·KC인증·KC배터리 수배(보조배터리·전동도구·바디캠·녹음시계 등) 확인",
+        "중국 공장 소싱·수입·통관·로고·원산지·식품검역 등 중국 수입 원스톱"
+      ],
+      "kakao": {
+        "label": "카카오톡",
+        "url": "http://pf.kakao.com/_xexdQHG"
+      },
+      "quoteForms": []
     },
     {
       "id": "agency-injeung",
@@ -991,11 +1268,17 @@
       "features": [
         "KC인증 + 벤처기업·이노비즈 등 기업인증 통합 컨설팅",
         "외국 제조업자 국내 대리인 선임",
-        "전국 7개 지사 운영"
+        "전국 7개 지사 운영",
+        "무료 인증진단 페이지 운영",
+        "AI 행정 플랫폼 어드미니 운영",
+        "전국 7개 지사",
+        "시험·인증 판정은 지정 기관 수행"
       ],
-      "caution": null,
+      "caution": "시험·인증 판정은 지정 시험·인증기관이 수행. 공개 단가표 없음.",
       "sourceUrls": [
-        "https://injeung.jungeui.com/service/kc/"
+        "https://injeung.jungeui.com/service/kc/",
+        "https://injeung.jungeui.com/check/",
+        "https://pf.kakao.com/_jWfwb/chat"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1007,7 +1290,35 @@
         "전기안전",
         "어린이·생활용품"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "KC 페이지에 '무료 진단 → 전화 070-8657-1888' 명시. 별도 '무료 인증진단' 페이지 운영(자가진단, 서버 미전송).",
+      "durationSummary": null,
+      "durationDetail": "평균 소요기간 미공개. '시험 예약, 샘플 준비, 공장심사, 보완·재시험 순서에 따라 달라지며 모델 수만으로 기간이나 총비용을 확정하지 않는다'고 안내.",
+      "handledItems": [
+        "전기용품 안전인증·안전확인·공급자적합성확인",
+        "생활용품 공급자적합성확인·안전기준준수",
+        "어린이제품 KC 인증",
+        "전파법 적합성평가(무선·전자파)",
+        "공장심사 안내·대응",
+        "해외 인증자료의 국내 활용 범위 검토",
+        "외국 제조업자 국내 대리인 선임",
+        "KC 외 벤처기업·이노비즈·메인비즈·기업부설연구소 등 기업인증 통합 컨설팅(별도 서비스)"
+      ],
+      "kakao": {
+        "label": "카카오톡 상담",
+        "url": "https://pf.kakao.com/_jWfwb/chat"
+      },
+      "quoteForms": [
+        {
+          "label": "온라인 상담(공식 홈페이지)",
+          "url": "https://www.jungeui.com/%EB%AC%B8%EC%9D%98%ED%95%98%EA%B8%B0"
+        },
+        {
+          "label": "무료 인증진단",
+          "url": "https://injeung.jungeui.com/check/"
+        }
+      ]
     },
     {
       "id": "agency-dkcert",
@@ -1037,12 +1348,18 @@
         "KC 전자파·전기·생활·어린이",
         "CE·FCC·일본·중국·러시아 해외인증",
         "신뢰성 시험·ISO 경영시스템 인증",
-        "대표 Eunhye Lee"
+        "대표 Eunhye Lee",
+        "AI 인증 분석(이미지·제품명)",
+        "고객 페이지 진행현황·성적서 다운로드",
+        "전용 앱 운영",
+        "견적요청은 로그인 필요"
       ],
-      "caution": null,
+      "caution": "대표 전화 미표기, 견적요청 페이지는 로그인 필요. 공개 단가표 없음.",
       "sourceUrls": [
         "https://www.dkcert.com/",
-        "https://www.dkcert.com/en/inquiries-en/"
+        "https://www.dkcert.com/en/inquiries-en/",
+        "https://www.dkcert.com/%EB%AC%B8%EC%9D%98/",
+        "https://pf.kakao.com/_VdxixlX/chat"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1055,7 +1372,39 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 문의 게시판·카카오톡·이메일 상담 운영. 견적요청 페이지는 비로그인 시 워드프레스 로그인으로 리다이렉트.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음.",
+      "handledItems": [
+        "KC 전자파적합성",
+        "전기용품: 안전인증·안전확인",
+        "생활용품: 안전인증·안전확인·공급자적합성확인",
+        "어린이제품: 안전인증·안전확인·공급자적합성확인",
+        "해외인증: 유럽(CE), 북미(FCC), 아시아, 글로벌",
+        "의료기기, 기계/방폭/반도체 해외인증",
+        "신뢰성 시험, ISO 9001·14001·45001",
+        "AI 인증 분석(제품 이미지·제품명 입력), 고객 페이지 진행현황·성적서 다운로드, 전용 앱"
+      ],
+      "kakao": {
+        "label": "카카오톡 채널",
+        "url": "https://pf.kakao.com/_VdxixlX/chat"
+      },
+      "quoteForms": [
+        {
+          "label": "문의 게시판",
+          "url": "https://www.dkcert.com/%EB%AC%B8%EC%9D%98/"
+        },
+        {
+          "label": "견적요청(로그인 필요)",
+          "url": "https://www.dkcert.com/quote-request/"
+        },
+        {
+          "label": "AI 인증 분석",
+          "url": "https://www.dkcert.com/ai-certification-guide/"
+        }
+      ]
     },
     {
       "id": "agency-kct21",
@@ -1085,7 +1434,10 @@
         "2009년 설립",
         "EMC·RF·SAR·전기안전·배터리·신뢰성 시험",
         "해외 98개국 규격인증(CE·FCC·TELEC·VCCI 등)",
-        "시험 부적합 시 EMI/ESD 디버깅 지원"
+        "시험 부적합 시 EMI/ESD 디버깅 지원",
+        "UN DoT(UN38.3)·UL 1642·UL 2054 배터리 시험",
+        "MIL-STD·자동차 전장품 성능평가",
+        "계측기 교정(8개 분야 155개 항목)·부품/계측기 판매·장비 수리"
       ],
       "caution": "kcta.kr의 한국인증기술원(KCTA)과 이름이 같은 별개 업체",
       "sourceUrls": [
@@ -1103,7 +1455,26 @@
         "배터리(KC62133-2)",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 홈페이지 '시험 및 인증문의' 폼 운영.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음.",
+      "handledItems": [
+        "규격시험: EMC, RF, SAR, 전기안전, 배터리, 신뢰성, 유선통신, 기계안전",
+        "배터리: 휴대기기용·전기자전거용·ESS 등 Lithium 2차 전지 시험검사, 항공운송 UN DoT(UN38.3) 시험, UL 1642(Cell)·UL 2054(Pack) 인증 시험",
+        "규격인증: 국내(KCC·KC·RoHS 등), 해외 98개국(CE, e/E-MARK, A/C-TICK, FCC, UL, VCCI, JATE, TELEC, GOST 등)",
+        "성능평가시험: MIL-STD, 자동차 전장품, 신뢰성, 일반의뢰",
+        "계측기 교정(8개 분야 155개 항목), 부품 판매, 계측기 판매, 장비교정수리",
+        "시험 부적합 시 EMI/ESD 디버깅 업무 지원"
+      ],
+      "kakao": null,
+      "quoteForms": [
+        {
+          "label": "시험 및 인증문의(홈페이지 상담 폼)",
+          "url": "http://www.kct21.co.kr/"
+        }
+      ]
     },
     {
       "id": "agency-inhega",
@@ -1132,11 +1503,15 @@
         "행정사 — 신청·신고 서류 작성·제출·보완 대행(시험은 시험기관 수행)",
         "외국 제조업자 국내 대리인 선임",
         "한국어·영어·중국어·일본어 상담",
-        "전파 적합인증·적합등록, 안전인증·안전확인·공급자적합성"
+        "전파 적합인증·적합등록, 안전인증·안전확인·공급자적합성",
+        "안전인증 법정 처리기간 45일 이내(시험기간 30일 초과 시 연장)",
+        "업무시간 평일 09:30~17:30"
       ],
       "caution": "시험·공장심사는 시험기관·인증기관이 수행",
       "sourceUrls": [
-        "https://inhega.co.kr/services/kc-radio-certification"
+        "https://inhega.co.kr/services/kc-radio-certification",
+        "https://inhega.co.kr/contact",
+        "https://inhega.co.kr/quote"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1148,7 +1523,34 @@
         "전기안전",
         "어린이·생활용품"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 상담 문의·견적 문의 폼·전화·이메일 운영.",
+      "durationSummary": "안전인증 법정 처리기간 45일 이내",
+      "durationDetail": "안전인증은 신청서를 제출받은 날부터 45일 이내 통지(제품 특성상 시험기간이 30일을 넘으면 그만큼 연장). 전파 적합성평가는 관할 기관 처리 일정에 따라 달라짐. 실무상 출고·통관 일정 전에 여유를 둘 것을 안내.",
+      "handledItems": [
+        "전파 적합인증·적합등록·자기적합확인·잠정인증 신청서 작성·제출 대행",
+        "전기용품 안전인증·안전확인신고·공급자적합성확인 신고 서류 작성",
+        "생활용품·어린이제품 안전인증·안전확인·공급자적합성확인 절차",
+        "제품 구분 사전 검토, 첨부서류 정리(사업자등록증·제품설명서·회로도·부품명세표·표시견본)",
+        "적합성평가 면제 해당 여부 검토(시험·연구·전시·수출 전용)",
+        "외국 제조업자의 국내 대리인 선임 및 신청 서류 준비",
+        "인증 사항 변경 신고·보완 요청 대응",
+        "행정사 업무(시험·공장심사는 시험기관·인증기관 수행)",
+        "화장품·의료기기·식품 등 별도 인허가 서비스도 운영"
+      ],
+      "kakao": null,
+      "quoteForms": [
+        {
+          "label": "견적 문의",
+          "url": "https://inhega.co.kr/quote"
+        },
+        {
+          "label": "상담 문의",
+          "url": "https://inhega.co.kr/contact"
+        }
+      ],
+      "businessHours": "평일 09:30~17:30 (토·일·공휴일 휴무)"
     },
     {
       "id": "agency-gca",
@@ -1178,12 +1580,20 @@
         "국내 KC(전자파·무선·SAR, 전기·생활용품) + 해외 인증 원스톱",
         "CE·FCC·IC·CCC·TELEC·PSE·RCM 등",
         "의료기기 인허가·에너지효율·안전인증(KCs)",
-        "Phoenix Testlab 대리"
+        "Phoenix Testlab 대리",
+        "KC EMC/RF/SAR·KCs 산업기계·KCs Ex 방폭",
+        "의료기기 MFDS(식약처)",
+        "화학물질(화평법·화관법·EcoAS·생활화학·살생물제)",
+        "포장재 재질·구조 평가·K-RoHS/재활용/K-WEEE",
+        "RRA MRA 성적서 검토·국내 대리인",
+        "25년+ 시험·인증 경력"
       ],
-      "caution": null,
+      "caution": "한국어 공식 사이트(gca-kr.com)는 2026-12-24 기준 일시적 트래픽 한도 초과(503) — 영문 공식 사이트(gca-global.com) 확인 필요. 공개 단가표 없음.",
       "sourceUrls": [
         "http://www.gca-kr.com/bbs/content.php?co_id=privacy",
-        "https://www.gca-global.com/sub06/sub01.php"
+        "https://www.gca-global.com/sub06/sub01.php",
+        "https://www.gca-global.com/",
+        "https://www.gca-global.com/sub01/sub01.php"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1196,7 +1606,32 @@
         "어린이·생활용품",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. '질문이나 견적이 필요하면 언제든 연락' 안내.",
+      "durationSummary": null,
+      "durationDetail": "확인 불가(문의 필요) — 평균 소요기간 공개 확인되지 않음.",
+      "handledItems": [
+        "KC: 전기안전·EMC·에너지효율·생활용품·어린이제품",
+        "KC EMC/RF/SAR",
+        "KCs: 산업기계 전기·기계안전, KCs Ex(방폭)",
+        "자동차 부품 KC",
+        "의료기기 MFDS(식약처) 인허가",
+        "화학물질: 화평법·화관법·EcoAS·생활화학제품 및 살생물제",
+        "포장재 재질·구조 평가, K-RoHS/재활용/K-WEEE",
+        "해외/아시아 인증: CE, FCC, IC, NRTL, CCC, SRRC, NMPA, VCCI, TELEC(J-MIC), PSE, 중국·일본·대만 파트너",
+        "RRA MRA 시험성적서·문서 검토, RRA 국내 대리인",
+        "수입·통관·시험·인증·사후관리 원스톱"
+      ],
+      "kakao": null,
+      "quoteForms": [
+        {
+          "label": "Contact GCA(견적·문의)",
+          "url": "https://www.gca-global.com/sub06/sub01.php"
+        }
+      ],
+      "altWebsite": "https://www.gca-global.com/",
+      "altWebsiteLabel": "영문 공식 사이트 (한국어 사이트 일시 접속 제한 시)"
     },
     {
       "id": "agency-bizmix",
@@ -1214,7 +1649,9 @@
       "domains": [
         "electrical",
         "battery",
-        "child-household"
+        "child-household",
+        "radio",
+        "overseas"
       ],
       "feePublic": false,
       "feeSummary": "견적 문의(미공개) — 무료 진단 후 견적·일정 안내",
@@ -1224,12 +1661,18 @@
         "누적 합격 1,000건 이상(홈페이지 표기)",
         "KATRI 협약(2024년~)",
         "중국 수입 KC·공장심사·기술문서 대행",
-        "사후관리 1년 보장"
+        "사후관리 1년 보장",
+        "무료 진단·무료 상담",
+        "전파법 KC(적합인증·적합등록·잠정인증)",
+        "CE·CPC·PSE·화장품·생활화학",
+        "보조배터리 KC(안전확인·적합등록 3~5주, 안전인증 6~10주)"
       ],
-      "caution": null,
+      "caution": "KC 대행 단가 미공개 — 무료 상담 후 견적. 공식 게시판에 유형별 참고 기간 안내.",
       "sourceUrls": [
         "https://www.bizmix.co.kr/",
-        "https://bizmix.co.kr/board/중국-수입-kc인증-공장심사와-서류-준비/"
+        "https://bizmix.co.kr/board/중국-수입-kc인증-공장심사와-서류-준비/",
+        "https://bizmix.co.kr/contact/",
+        "https://bizmix.co.kr/quality/kc-certification/"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1238,9 +1681,33 @@
       "domainLabels": [
         "전기안전",
         "배터리(KC62133-2)",
-        "어린이·생활용품"
+        "어린이·생활용품",
+        "전파·EMC",
+        "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "홈페이지 '무료 상담 신청', '무료 진단'(제품 사진·용도로 인증 필요 여부 판단), 영업일 기준 1일 이내 연락. 전화·카카오톡·이메일 상담.",
+      "durationSummary": "보조배터리 기준 안전확인·적합등록 약 3~5주, 안전인증 약 6~10주",
+      "durationDetail": "KC 서비스 페이지에는 평균 기간 미공개. 공식 게시판(2026-11-10 보조배터리 KC인증 대행 안내)에서 '안전확인·적합등록 약 3~5주, 안전인증(공장심사 포함) 약 6~10주' 안내.",
+      "handledItems": [
+        "KC인증: 전기·생활용품·어린이제품 안전인증·안전확인·공급자적합성확인",
+        "공식 게시판·블로그에서 전파법 KC(적합인증·적합등록·잠정인증), 배터리·보조배터리 KC 안내",
+        "KC 외: CE, CPC, PSE, 비건, 더마테스트, 화장품인증, 생활화학제품",
+        "기술·조달·경영 인증: KS·GS·성능·NEP·NET·혁신제품·녹색기술·녹색기업·환경표지·GR, 조달청·나라장터·벤처나라·MAS·우수조달, ISO·벤처·이노비즈·메인비즈·여성기업·뿌리기업·가족친화·CCM 등 총 33개 서비스",
+        "KC 고객 후기 품목: 아동 버킷햇·모자, 아동 잠옷, 어린이 킥보드(3바퀴), 크레파스·색연필 등"
+      ],
+      "kakao": {
+        "label": "카카오톡 채널",
+        "url": "http://pf.kakao.com/_xndaJn/chat"
+      },
+      "quoteForms": [
+        {
+          "label": "무료 상담 신청",
+          "url": "https://bizmix.co.kr/contact/"
+        }
+      ],
+      "businessHours": "평일 09:00~18:00 (휴게시간 12:00~13:00, 주말·공휴일은 카카오톡)"
     },
     {
       "id": "agency-purpleocean",
@@ -1268,11 +1735,19 @@
       "features": [
         "KC인증 + 수입·통관·물류 원스톱",
         "중국 OEM 단계부터 KC 기준 반영",
-        "안전인증·안전확인·공급자적합성·전자파·어린이제품"
+        "안전인증·안전확인·공급자적합성·전자파·어린이제품",
+        "KC 5개 유형(안전인증·안전확인·SDoC·전자파적합등록·어린이제품)",
+        "일반 소요기간 2주~8주·비용 수십만~수백만 원 수준 안내",
+        "1억 배상책임보험",
+        "10+ 보유 면허·인허가",
+        "창고 부산항·인천항·인천공항"
       ],
-      "caution": null,
+      "caution": "KC 인증 대행 단가는 미공개(일반 2주~8주·수십만~수백만 원 수준 안내). 사이트 내 카카오톡 링크 2개 운영.",
       "sourceUrls": [
-        "https://www.purpleocean-intl.com/ko/pages/trade_kc.php"
+        "https://www.purpleocean-intl.com/ko/pages/trade_kc.php",
+        "https://www.purpleocean-intl.com/bbs/board.php?bo_table=inquiry",
+        "https://www.purpleocean-intl.com/ko/pages/certification.php",
+        "https://pf.kakao.com/_lUsxod"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1284,7 +1759,35 @@
         "전기안전",
         "어린이·생활용품"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": null,
+      "freeConsultationDetail": "무료 상담 문구 미확인. 온라인 문의 게시판·전화·이메일·카카오톡 상담 운영.",
+      "durationSummary": "2주~8주",
+      "durationDetail": "FAQ Q4: '인증 종류·제품군·시험 항목에 따라 다르며, 일반적으로 2주~8주, 비용은 수십만~수백만 원 수준입니다.'",
+      "handledItems": [
+        "KC 안전인증",
+        "KC 안전확인",
+        "KC 공급자적합성확인(SDoC)",
+        "KC 전자파적합등록(EMC·RF)",
+        "KC 어린이제품(완구·학용품·유아용품 등)",
+        "KC 대상 여부 사전 검토, OEM 단계부터 KC 기준 반영, 시험·인증 대행, 인증→통관 원스톱",
+        "수입·통관·검역·국제물류·병행수입·중국 수입대행",
+        "보유 면허: 식품·식기·건강기능식품·화장품·주류·위생용품·유해화학물질 수입, 무역업, 국제물류주선업, 검역대행, 통신판매업"
+      ],
+      "kakao": {
+        "label": "카카오톡(상단 퀵메뉴)",
+        "url": "https://pf.kakao.com/_lUsxod"
+      },
+      "quoteForms": [
+        {
+          "label": "온라인문의(Q&A)",
+          "url": "https://www.purpleocean-intl.com/bbs/board.php?bo_table=inquiry"
+        },
+        {
+          "label": "메일 문의 폼",
+          "url": "https://www.purpleocean-intl.com/mail/mail.php"
+        }
+      ]
     },
     {
       "id": "agency-startmade",
@@ -1313,11 +1816,18 @@
         "중국 공장 소싱·검수·수입 대행",
         "대표가 중국어로 공장 직접 소통·현지 출장 동행",
         "KC 전파·생활안전·전기용품 인증 대행",
-        "검증된 거래 공장 100+곳"
+        "검증된 거래 공장 100+곳",
+        "식품검역·화장품 인증 대행",
+        "중국 공장 검증 100+·100개~ 소량 발주",
+        "3단계 품질검사",
+        "대표 중국 7년 거주·북경이공대 컴퓨터공학",
+        "상담부터 제품 수령 8~20주 안내"
       ],
-      "caution": null,
+      "caution": "KC 대행 단가 미공개 — 중국 제조·소싱 중심 서비스. 공장·OEM 단가조사 55,000원(60일 내 발주 시 차감).",
       "sourceUrls": [
-        "https://www.startmade.co.kr/"
+        "https://www.startmade.co.kr/",
+        "https://startmade.co.kr/quote",
+        "https://www.startmade.co.kr/blog/10-product-certification.html"
       ],
       "typeLabel": "민간 대행업체",
       "regionLabels": [
@@ -1329,7 +1839,30 @@
         "전기안전",
         "어린이·생활용품"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "시장 단가 확인 무료(아이템 3개까지), 계약 의무 없음. 공장·OEM 단가조사는 아이템당 55,000원(VAT 포함), 60일 내 발주 시 전액 차감.",
+      "durationSummary": "상담부터 제품 수령까지 8~20주",
+      "durationDetail": "FAQ: 일반적으로 상담부터 제품 수령까지 8~20주(상담 1~3일 → 공장 소싱 2~8주 → 샘플 2~6주 → 양산 4~12주 → 배송 1~3주). 공식 블로그에서 KC 인증 기간 2~6주(복잡한 전자제품 8주) 안내.",
+      "handledItems": [
+        "KC 전파·생활안전·전기용품 인증 대행",
+        "식품검역, 화장품 인증까지 중국 제품 수입에 필요한 인증 대행",
+        "중국 공장 소싱·실사, OEM/ODM 제품 개발, 품질관리·클레임 처리",
+        "수입 대행·통관·포워딩·국내 배송",
+        "대표가 중국어로 공장 직접 소통·현지 출장 동행",
+        "이커머스 컨설팅(쿠팡·스마트스토어 상품 기획·리스팅)",
+        "공식 블로그에서 KC·CE·FDA·CCC 등 인증 가이드 제공"
+      ],
+      "kakao": {
+        "label": "카카오톡 상담",
+        "url": "https://pf.kakao.com/_NzSNX/chat"
+      },
+      "quoteForms": [
+        {
+          "label": "견적 요청(문의하기)",
+          "url": "https://startmade.co.kr/quote"
+        }
+      ]
     },
     {
       "id": "agency-kontactic",
@@ -1359,9 +1892,14 @@
         "해외 브랜드 한국 진출(G2K) 서비스",
         "전파법 RRA 국내대리인",
         "KC 인증 + 수입·통관·쿠팡 등록 연계",
-        "관세청장 표창(2021)"
+        "관세청장 표창(2021)",
+        "무료 상담(30~60분 통화)",
+        "쿠팡 공식 인증 SPN 파트너",
+        "RRA 국내대리인·RRA 통지 2영업일 내 전달",
+        "IECEE CB·해외 EMC 성적서 재활용 검토",
+        "수입·통관·쿠팡 등록 연계"
       ],
-      "caution": "인증서는 신청자 명의 발급 — 수입자/제조사 중 보유 주체 확인 필요",
+      "caution": "인증서는 신청자 명의로 발급 — 수입자/제조사 중 보유 주체 확인 필요. 공개 단가표 없음.",
       "sourceUrls": [
         "https://www.kontactic.com/ko/services/kc-certification",
         "https://www.kontactic.com/ko/contact",
@@ -1378,7 +1916,34 @@
         "어린이·생활용품",
         "배터리(KC62133-2)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-24",
+      "freeConsultation": true,
+      "freeConsultationDetail": "'무료 상담' 페이지에서 30~60분 통화 상담 예약 가능. 이메일·전화 상담.",
+      "durationSummary": null,
+      "durationDetail": "전체 기간을 정해 둔 공식 기준은 없다고 안내. '제품마다 시험기관이 정하며, 시험 계획과 함께 일정을 알려 드립니다.' 공급자적합성확인(SDoC)이 가장 짧고 안전인증(제품시험+공장심사)이 가장 김. RRA 국내대리인은 RRA 통지를 2영업일 안에 전달.",
+      "handledItems": [
+        "KC 인증 대상 판정·시험 계획·시험기관 조율·신청·라벨링",
+        "적용 분야: 전기 안전, 어린이제품 안전, 전파·전자파적합성(EMC)",
+        "배터리·충전기, USB 전원 기기, 무선·블루투스·RF 기기",
+        "생활용품·섬유제품",
+        "인증서 명의(수입자 명의 / 해외 제조사 명의) 진행",
+        "RRA 국내대리인(전파법 제58조의13)",
+        "IECEE CB 성적서·해외 EMC 성적서 재활용 검토",
+        "수입·통관·쿠팡 상품 등록 연계",
+        "해외 브랜드 한국 진출(G2K), 법인 설립·세무·상표 등 단품 서비스"
+      ],
+      "kakao": null,
+      "quoteForms": [
+        {
+          "label": "무료 상담 예약",
+          "url": "https://www.kontactic.com/ko/contact"
+        },
+        {
+          "label": "KC 인증 상담",
+          "url": "https://www.kontactic.com/ko/contact?service=kc-certification"
+        }
+      ],
+      "businessHours": "월~금 09:00~18:00 (KST)"
     },
     {
       "id": "lab-kr0007",

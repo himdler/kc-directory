@@ -631,6 +631,19 @@
     return core.map((k) => GUIDES[k]);
   }
 
+  function quoteHref(f, ch) {
+    let product = 'unsure';
+    if (f.radio) product = 'wireless';
+    else if (f.child && (f.wired || f.electric)) product = 'mixed';
+    else if (f.child) product = 'child';
+    else if (f.battery) product = 'battery';
+    else if (f.wired || f.electric) product = f.emc ? 'radio' : 'electrical';
+    else if (f.foodware || f.chemical) product = 'other';
+    else if (f.general) product = 'household';
+    const sourcing = { import: 'import', agent: 'agent', parallel: 'parallel', personal: 'unknown' }[ch] || 'unknown';
+    return 'quote.html?product=' + encodeURIComponent(product) + '&sourcing=' + encodeURIComponent(sourcing) + '#visitor';
+  }
+
   function buildLinks(f, ch) {
     const out = [];
     const seen = new Set();
@@ -639,6 +652,7 @@
       seen.add(href);
       out.push({ label, href });
     };
+    add('이 조건으로 무료 견적·업체 매칭 요청', quoteHref(f, ch));
     if (f.child) {
       add('어린이·생활용품 공식 안전인증기관 6곳', 'index.html?domain=child-household&type=official#directory');
       add('어린이·생활용품 대행업체 18곳', 'index.html?type=agency&domain=child-household#directory');
@@ -649,10 +663,10 @@
     }
     if (f.radio) {
       add('전파·무선 지정 시험기관 36곳', 'index.html?type=lab&domain=radio,wireless#directory');
-      add('전파·무선 대행업체 15곳', 'index.html?type=agency&domain=radio,wireless#directory');
+      add('전파·무선 대행업체 16곳', 'index.html?type=agency&domain=radio,wireless#directory');
     } else if (f.emc) {
       add('전파·EMC 지정 시험기관 보기', 'index.html?type=lab&domain=radio#directory');
-      add('전파·무선 대행업체 15곳', 'index.html?type=agency&domain=radio,wireless#directory');
+      add('전파·무선 대행업체 16곳', 'index.html?type=agency&domain=radio,wireless#directory');
     }
     if (f.wired || f.electric) {
       add('전기안전 기관·대행사 24곳', 'index.html?domain=electrical#directory');
@@ -793,7 +807,7 @@
             <span class="res-hint">디렉토리 필터 자동 적용</span>
           </div>
           <div class="chk-link-btns">${linksHTML}</div>
-          <p class="chk-link-note">링크를 누르면 KC인증 디렉토리(71곳 공식 출처 확인, 2026-12-23)의 필터가 자동으로 적용된 결과로 이동합니다.</p>
+          <p class="chk-link-note">첫 버튼은 이 진단 조건을 그대로 담아 무료 견적·업체 매칭 페이지(quote.html)로 이동합니다. 나머지 링크는 KC인증 디렉토리(71곳 공식 출처 확인, 민간 대행업체 19곳 상세 2026-12-24)의 필터가 자동으로 적용된 결과로 이동합니다.</p>
         </section>
 
         <div class="chk-disclaimer" role="note">
@@ -839,6 +853,9 @@
     lines.push('');
     lines.push('▶ 관련 실전 가이드');
     res.guides.forEach((g) => lines.push(`- ${g.title} — ${PROD}${g.href}`));
+    lines.push('');
+    const q = res.links.find((l) => l.href.startsWith('quote.html'));
+    if (q) lines.push('▶ 이 조건으로 무료 견적·업체 매칭 요청: ' + PROD + q.href);
     lines.push('');
     lines.push('※ 법적 유권해석이 아닌 실무 참고용이며, 최종 판단은 관세사·시험기관·관할 부처 확인 필요.');
     lines.push('확인일 2026-12-24 · ' + PROD + 'checker.html');
