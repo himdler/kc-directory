@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KC 전자파(EMC·RF)·전기안전 시험 불합격(리젝트) 주요 원인 TOP 사례와 사전 디버깅·재시험 비용 줄이는 실무 체크리스트 | KC인증 디렉토리</title>
+  <meta name="description" content="KC 전자파적합성(EMC)·무선 RF·전기안전 시험 불합격(리젝트)의 주요 원인을 방사·전도 방출, ESD·EFT·서지, 주파수·출력·불요발사, 내전압·누설전류·접지·온도상승 사례로 정리하고, 불합격 통보서 읽는 법부터 사전 디버깅 6단계, 재시험 범위·비용·기간을 줄이는 실무 체크리스트까지 공식 기준과 시험기관 공개 자료로 안내합니다. 확인일 2026-12-24.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://himdler.github.io/kc-directory/guide/kc-test-fail-tips.html">
+  <meta name="theme-color" content="#0f2e4a">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KC인증 디렉토리">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://himdler.github.io/kc-directory/guide/kc-test-fail-tips.html">
+  <meta property="og:title" content="KC 전자파(EMC·RF)·전기안전 시험 불합격 주요 원인과 사전 디버깅·재시험 비용 줄이는 체크리스트">
+  <meta property="og:description" content="EMC·RF·전기안전 리젝트 TOP 사례, 불합격 통보서 읽는 법, 사전 디버깅 6단계, 재시험 범위·비용·기간 관리법.">
+  <meta property="article:published_time" content="2026-12-24">
+  <meta property="article:modified_time" content="2026-12-24">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="KC 전자파·전기안전 시험 불합격 원인과 재시험 비용 줄이는 체크리스트">
+  <meta name="twitter:description" content="EMC·RF·전기안전 불합격 주요 원인, 사전 디버깅 6단계, 재시험 비용·기간 절약법.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.8 27.2 7v8.4c0 6.6-4.5 11.7-11.2 13.8C9.3 27.1 4.8 22 4.8 15.4V7L16 2.8Z' fill='%230f2e4a'/%3E%3Cpath d='m11.4 15.8 3.1 3.2 6.1-6.6' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guide.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "KC 전자파(EMC·RF)·전기안전 시험 불합격(리젝트) 주요 원인 TOP 사례와 사전 디버깅·재시험 비용 줄이는 실무 체크리스트",
+    "description": "KC 전자파적합성(EMC), 무선 RF, 전기안전 시험 불합격의 주요 원인과 사전 디버깅 방법, 재시험 범위·비용·기간을 줄이는 실무 체크리스트를 정리한 가이드.",
+    "inLanguage": "ko-KR",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "author": { "@type": "Organization", "name": "KC인증 디렉토리", "url": "https://himdler.github.io/kc-directory/" },
+    "publisher": { "@type": "Organization", "name": "KC인증 디렉토리", "url": "https://himdler.github.io/kc-directory/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://himdler.github.io/kc-directory/guide/kc-test-fail-tips.html" },
+    "isPartOf": { "@type": "WebSite", "name": "KC인증 디렉토리", "url": "https://himdler.github.io/kc-directory/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "EMC 시험에 불합격하면 모든 항목을 다시 시험해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "항상 전체를 다시 하는 것은 아닙니다. 불합격한 항목과 대책으로 영향받는 항목·모드·주파수 범위를 시험기관과 함께 정해 부분 재시험을 협의하는 것이 일반적입니다. 다만 부분 재시험 허용 여부와 범위는 적용 기준·시험기관 판단에 따르므로, 대책 적용 내역과 변경 부품·회로·펌웨어를 문서로 정리해 재시험 전에 시험기관에 확인해야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "가장 흔한 KC 시험 불합격 원인은 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "전자파에서는 방사 방출(RE)과 전도 방출(CE)이 가장 흔하고, 원인은 클럭 고조파, 스위칭 전원의 리플, 케이블의 안테나화, 그라운드 리턴 경로 불연속입니다. 내성 시험에서는 ESD·EFT·서지에서 리셋·오작동이 나오는 경우가 많으며 보호 소자 배치와 펌웨어 복구 로직이 함께 문제됩니다. 전기안전에서는 내전압·누설전류·접지 연속성·온도상승·연면거리 부족이 반복되는 불합격 사유입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "필터나 페라이트만 추가하면 해결되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "임시 대책으로 효과를 보는 경우가 있지만, 원인을 찾지 않고 부품만 추가하면 다른 주파수대역이 다시 한도를 넘거나 누설전류·발열·무선 성능이 나빠질 수 있습니다. 먼저 불합격 주파수와 노이즈원·전달 경로를 확인하고, 한 번에 하나씩 변경해 A/B로 효과를 측정한 뒤 양산 설계에 반영해야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "사전 시험(pre-compliance)만으로 합격을 보장할 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사내·간이 사전 시험은 방향을 확인하는 상대 측정이며, 인정된 시험소의 적합성 측정을 대신하지 못합니다. 다만 시험소와 비슷한 케이블 배치·동작 모드·펌웨어로 사전 시험을 해 두면 불합격 가능성을 크게 줄이고, 재시험 횟수를 줄여 비용과 일정을 절약할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "재시험까지 일정은 얼마나 걸리나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "시험기관 공개 수수료표의 소요 기간은 시험 시작 후 부적합이 없는 조건에서 EMC 2~5일, 무선 3~5일 수준이지만, 접수·시료 대기·성적서 발급과 재시험 예약은 별도입니다. 불합격이 나오면 원인 분석, 대책 적용, 사전 시험, 재시험 일정이 더해져 통상 몇 주가 추가되므로, 첫 시험 일정에는 재시험 여유를 포함해 잡는 것이 안전합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "전기안전과 EMC를 함께 봐야 하는 이유는 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "같은 부품이 두 시험에 반대로 작용하는 경우가 많기 때문입니다. 대표적으로 EMC 전도 방출을 줄이려고 Y 커패시터를 키우면 접지로 흐르는 누설전류가 늘어 전기안전 시험에서 불합격할 수 있습니다. 전원 필터, 절연 거리, 접지 구조는 EMC와 전기안전을 동시에 만족해야 하므로 설계 초기부터 두 기준을 함께 검토해야 합니다." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "KC인증 디렉토리", "item": "https://himdler.github.io/kc-directory/" },
+      { "@type": "ListItem", "position": 2, "name": "실전 가이드", "item": "https://himdler.github.io/kc-directory/#guides" },
+      { "@type": "ListItem", "position": 3, "name": "KC 전자파·전기안전 시험 불합격 원인과 재시험 체크리스트", "item": "https://himdler.github.io/kc-directory/guide/kc-test-fail-tips.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="KC인증 디렉토리 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M16 2.8 27.2 7v8.4c0 6.6-4.5 11.7-11.2 13.8C9.3 27.1 4.8 22 4.8 15.4V7L16 2.8Z" fill="currentColor" opacity=".16"/><path d="M16 2.8 27.2 7v8.4c0 6.6-4.5 11.7-11.2 13.8C9.3 27.1 4.8 22 4.8 15.4V7L16 2.8Z" stroke="currentColor" stroke-width="1.8"/><path d="m11.4 15.8 3.1 3.2 6.1-6.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">KC인증 디렉토리<small>대행·시험·인증기관 비교</small></span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="../#directory">디렉토리</a>
+      <a href="../#calculator">비용 진단기</a>
+      <a href="../#guides" aria-current="page">실전 가이드</a>
+      <a href="../#method">데이터 기준</a>
+    </nav>
+    <div class="header-date" title="데이터 확인일">
+      <span class="dot" aria-hidden="true"></span>확인일 2026-12-24
+    </div>
+  </div>
+</header>
+
+<section class="guide-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../">KC인증 디렉토리</a><span aria-hidden="true">›</span>
+      <a href="../#guides">실전 가이드</a><span aria-hidden="true">›</span>
+      <span aria-current="page">시험 불합격·재시험 체크리스트</span>
+    </nav>
+    <p class="eyebrow eyebrow-light">Guide 06 · 시험 불합격</p>
+    <h1>KC 전자파(EMC·RF)·전기안전 시험 불합격(리젝트) 주요 원인 TOP 사례와 사전 디버깅·재시험 비용 줄이는 실무 체크리스트</h1>
+    <p class="guide-lead">KC 시험 비용과 일정은 <strong>첫 시험에서 합격하느냐, 재시험을 몇 번 하느냐</strong>에 따라 크게 달라집니다. 방사·전도 방출, ESD·EFT·서지, 무선 출력·주파수·불요발사, 내전압·누설전류·접지·온도상승 등 반복되는 불합격 원인을 유형별로 정리하고, 불합격 통보서 읽는 법부터 사전 디버깅 6단계, 재시험 범위·비용을 줄이는 체크리스트까지 실무 순서로 담았습니다.</p>
+    <div class="guide-meta">
+      <span class="chip-date">확인일 2026-12-24</span>
+      <span class="sep">·</span><span>약 12분</span>
+      <span class="sep">·</span><span>전파법 적합성평가·전기용품 안전기준 + 시험기관 공개 수수료·RRA 사례</span>
+    </div>
+  </div>
+</section>
+
+<main id="main" class="guide-main">
+  <div class="container guide-layout">
+    <article class="guide-article">
+
+      <section id="summary">
+        <h2><span class="h2-no">01</span>3줄 결론 — 불합격은 “다시 시험”이 아니라 “원인 찾기”부터</h2>
+        <div class="kp-grid">
+          <div class="kp-card">
+            <span class="kp-k">전자파 방출</span>
+            <span class="kp-v">RE · CE</span>
+            <span class="kp-d">방사(RE)·전도(CE) 초과가 가장 흔함. 클럭 고조파, 스위칭 전원, 케이블 안테나, 그라운드 리턴</span>
+          </div>
+          <div class="kp-card">
+            <span class="kp-k">내성 · 무선</span>
+            <span class="kp-v">ESD · RF</span>
+            <span class="kp-d">ESD·EFT·서지에서 리셋·오작동. 무선은 출력·주파수 편차·점유대역·불요발사(고조파)</span>
+          </div>
+          <div class="kp-card">
+            <span class="kp-k">전기안전</span>
+            <span class="kp-v">내전압 · 누설</span>
+            <span class="kp-d">내전압·절연저항·누설전류·접지 연속성·온도상승·연면거리. EMC 대책과 충돌 주의</span>
+          </div>
+        </div>
+        <ol class="num">
+          <li><strong>불합격 통보서의 “시험 항목·불합격 주파수/조건·동작 모드·마진”</strong>을 먼저 확보합니다. 이 세 가지가 없으면 어떤 대책이 맞았는지 판단할 수 없습니다.</li>
+          <li><strong>한 번에 하나씩 바꾸고 A/B로 측정</strong>합니다. 필터·페라이트를 여러 개 한꺼번에 넣으면 원인과 효과를 잃고, 다른 항목(누설전류·무선 출력)이 깨질 수 있습니다.</li>
+          <li><strong>사전 시험으로 마진을 확보한 뒤 재시험</strong>을 받고, 변경 내역·시험 조건·시료 상태를 문서로 남겨 부분 재시험 범위를 시험기관과 협의합니다.</li>
+        </ol>
+        <div class="callout callout-warn">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">!</span>불합격을 방치하면 인증이 진행되지 않고, 유통 후에는 제재 대상</div>
+          <p>적합성평가를 받지 않은 기자재를 판매하거나 판매 목적으로 제조·수입하면 전파법 제84조에 따라 <strong>3년 이하 징역 또는 3천만원 이하 벌금</strong>, 판매·대여 목적으로 진열·보관·운송하면 제86조에 따라 <strong>1년 이하 징역 또는 1천만원 이하 벌금</strong>입니다. 적합성평가를 받은 뒤에도 사후관리 시험에서 기술기준에 부적합하면 시정명령·판매중지·인증취소로 이어질 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section id="report">
+        <h2><span class="h2-no">02</span>불합격 통보서 먼저 읽는 법 — 무엇을 봐야 하나</h2>
+        <p>시험기관의 불합격 결과는 보통 <strong>항목별 측정값·한도·마진·시험 조건</strong>으로 나옵니다. 대책을 세우기 전에 아래 다섯 가지를 표로 옮겨 적습니다. 시험소에 요청하면 전체 첨두 스캔, 케이블 배치를 보여 주는 셋업 사진, 시험 당시 펌웨어·하드웨어 버전을 받을 수 있으므로 재시험 전에 확보하는 편이 좋습니다.</p>
+        <div class="table-wrap">
+          <table class="cmp compact">
+            <thead>
+              <tr>
+                <th>확인 항목</th>
+                <th>왜 필요한가</th>
+                <th>예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>시험 항목·적용 기준</td>
+                <td>방출(RE/CE)인지 내성(ESD/EFT/Surge/RS/CS)인지, 전기안전인지 구분</td>
+                <td>KS C 9832 방사 방출, KS X 3124 무선 EMC, KC 60335-1 내전압</td>
+              </tr>
+              <tr>
+                <td>불합격 주파수·조건</td>
+                <td>노이즈원과 전달 경로를 추정하는 출발점</td>
+                <td>RE 240 MHz, 480 MHz 피크 / CE 0.222 MHz / ESD ±8 kV 접촉</td>
+              </tr>
+              <tr>
+                <td>마진(dB)</td>
+                <td>“간신히 넘었는지, 크게 넘었는지”에 따라 대책 강도가 달라짐</td>
+                <td>한도 대비 +6.4 dB 초과, 평균 +3.1 dB</td>
+              </tr>
+              <tr>
+                <td>동작 모드·부하</td>
+                <td>시험실과 같은 모드·케이블·부하를 재현해야 같은 문제가 나옴</td>
+                <td>최대 출력 송신, 충전 중, 모터 최대 부하, 대기 모드</td>
+              </tr>
+              <tr>
+                <td>시료·펌웨어·부품 버전</td>
+                <td>재시험 시료와 양산품이 같은지, 변경 전후를 비교하기 위해</td>
+                <td>FW v1.2.3, 어댑터 A사 5V/2A, 케이블 1.0m</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-scroll-hint">← 표는 좌우로 스크롤할 수 있습니다.</p>
+        <div class="callout">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">i</span>“재시험은 전체를 다시 하는 것”이 아닙니다</div>
+          <p>재시험 범위는 <strong>불합격 항목과 대책으로 영향받는 항목</strong>을 기준으로 시험기관과 정합니다. 예를 들어 전원 입력단 필터만 바꿨다면 전도 방출과 누설전류·내전압 등 영향을 받는 항목을 다시 보고, 무선 출력이나 다른 주파수대역은 기존 성적을 활용할 수 있는지 협의합니다. 다만 허용 여부는 적용 기준과 시험기관 판단에 따르므로 <strong>대책 적용 전에 재시험 범위를 먼저 문의</strong>하는 것이 비용을 줄입니다.</p>
+        </div>
+      </section>
+
+      <section id="emc">
+        <h2><span class="h2-no">03</span>전자파(EMC) 불합격 TOP 5 — 증상·원인·1차 대책</h2>
+        <p>EMC 시험은 크게 <strong>방출(제품이 밖으로 내보내는 노이즈)</strong>과 <strong>내성(외부 전자파·정전기·과도현상을 견디는 능력)</strong>으로 나뉩니다. 방출은 방사 방출(RE)과 전도 방출(CE)이 중심이고, 내성은 ESD·EFT·서지·RF 전자기장·전도성 내성이 대표적입니다.</p>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>증상</th>
+                <th>주요 원인</th>
+                <th>1차 대책</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>방사 방출(RE) 초과</td>
+                <td>클럭 고조파, 고속 인터페이스, DC-DC 스위치 노드, 케이블·PCB 패턴의 안테나화, 그라운드 리턴 경로 단절, 차폐 개구부 누설</td>
+                <td>스프레드 스펙트럼, 클럭선 직렬 저항, 페라이트 비드·클램프, 공통모드 초크, 짧은 리턴 경로·그라운드 스티칭, 커넥터 차폐 본딩, 개구부 메시</td>
+              </tr>
+              <tr>
+                <td>전도 방출(CE) 초과</td>
+                <td>SMPS 스위칭 리플, 입력 필터 배치·배선 결합, Y·X 커패시터 부족, 모터·LED 드라이버 노이즈</td>
+                <td>공통모드 초크·X/Y 커패시터 조합, 필터 입출력 배선 분리, 스너버, 접지 임피던스 개선<small>Y 커패시터 증대는 누설전류 증가와 함께 검토</small></td>
+              </tr>
+              <tr>
+                <td>ESD에서 리셋·오작동</td>
+                <td>노출 커넥터·버튼·금속 장식의 보호 부재, 긴 리셋·인에이블 선, 커넥터 쉴드를 가는 트레이스로 로직 접지에 연결, 외함 이음새 방전</td>
+                <td>커넥터 입구에 TVS, 리셋·입력선 RC 필터, 보호 전류를 섀시로 직접 우회하는 짧은 경로, 펌웨어 워치독·타임아웃·레지스터 재초기화</td>
+              </tr>
+              <tr>
+                <td>EFT·서지 내성 불합격</td>
+                <td>보호 소자와 접지 사이 인덕턴스, GDT·MOV·TVS 협조 미흡, 보호 전류가 로직 접지를 경유, Y 커패시터·절연 거리 부족</td>
+                <td>인입점에서 보호 소자를 섀시·보호 접지로 직접 연결, 단계 보호(GDT/MOV → 직렬 임피던스 → TVS), 공간거리·연면거리 재확인, 펌웨어 오류 복구</td>
+              </tr>
+              <tr>
+                <td>RF 전자기장(RS)·전도성(CS) 내성 불합격</td>
+                <td>수신 회로·긴 케이블·전원선을 통한 공통모드 결합, 차폐·필터 부족, 펌웨어 복구 미흡</td>
+                <td>공통모드 초크·페라이트, 케이블 차폐·접지, 수신 경로 필터, 리셋 임계값·워치독·통신 재시도 설계</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-scroll-hint">← 표는 좌우로 스크롤할 수 있습니다.</p>
+        <div class="callout callout-tip">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">✓</span>RRA 공개 대책사례 — 케이블 트위스트와 클램프 필터</div>
+          <p>국립전파연구원이 공개한 EMC 대책사례에는 PWM 인버터의 출력 케이블에서 유기된 전도 노이즈가 케이블 배치에 따라 결과가 크게 달라진 경우가 있습니다. 출력 케이블을 트위스트하고 끝부분에 클램프 필터(페라이트 코어)를 적용해 전도 노이즈를 한도 아래로 낮췄습니다. 케이블의 <strong>경로·길이·꼬임</strong>만으로도 수 dB~수십 dB가 바뀔 수 있다는 것을 보여 줍니다.</p>
+        </div>
+        <div class="callout callout-warn">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">!</span>EMC 대책이 전기안전·무선 성능을 깨는 경우</div>
+          <p>전도 방출을 잡으려고 Y 커패시터를 키우면 <strong>누설전류</strong>가 늘어 전기안전 시험에서 불합격할 수 있습니다. 차폐나 페라이트를 잘못 배치하면 안테나 효율·수신 감도가 나빠져 <strong>무선 RF 시험</strong>이 떨어질 수 있습니다. 대책은 EMC·전기안전·무선을 <strong>한 세트로</strong> 검토하고, 변경 부품은 시험기관과 함께 확인합니다.</p>
+        </div>
+      </section>
+
+      <section id="rf">
+        <h2><span class="h2-no">04</span>무선(전파) RF 불합격 TOP 5 — 출력·주파수·대역·불요발사</h2>
+        <p>무선 기능이 있는 제품은 전파법 적합성평가에서 EMC와 별도로 <strong>무선설비 기술기준</strong>을 봅니다. 시험 방법은 국립전파연구원이 고시하는 KS X 3123(무선설비 적합성평가 시험방법), KS X 3124(무선설비기기류 공통 EMC), KS X 3125·3126(특정소출력 무선기기) 등에 따릅니다.</p>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th>흔한 원인</th>
+                <th>대책 방향</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>공중선 출력(출력 편차)</td>
+                <td>안테나 정합·급전선 손실, PA 이득 편차, 배터리 전압 저하, 출력 설정 오류</td>
+                <td>안테나 정합 네트워크 재튜닝, 출력 보정 테이블, 저전압·고전압·극한 온도에서 출력 확인</td>
+              </tr>
+              <tr>
+                <td>주파수 허용편차</td>
+                <td>저가 크리스탈의 온도 특성, 온도보상 부재, 전압 변동, 부하 커패시턴스 편차</td>
+                <td>온도보상 수정발진기(TCXO) 검토, 크리스탈 부하 커패시터 선정, 극한 온도·전압 조건(-20~+55℃, ±10% 등) 사전 측정</td>
+              </tr>
+              <tr>
+                <td>점유주파수대역폭(OBW)</td>
+                <td>변조 지수·데이터율 설정, 파형 형상, 필터 대역폭 과다</td>
+                <td>변조 파라미터 재설정, 송신 필터·매칭 조정, 최대 데이터율 모드에서 99% 전력 대역폭 확인</td>
+              </tr>
+              <tr>
+                <td>불요발사·고조파</td>
+                <td>PA 비선형 왜곡, 2·3차 고조파 저역통과 필터 부족, 채널 경계(예: 2483.5 MHz) 대역외 방출</td>
+                <td>송신단 저역통과 필터 추가·조정, PA 바이어스·출력 최적화, 최대 출력 모드와 수신 대기 모드 모두 스캔</td>
+              </tr>
+              <tr>
+                <td>수신 감도·부차적 발사</td>
+                <td>안테나·매칭 손실, 차폐 부족, 클럭 잡음이 수신 대역에 유입</td>
+                <td>수신 경로 필터·LNA 정합, 차폐·그라운드 개선, 수신 대기 모드 부차 발사 측정으로 잡음원 확인</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-scroll-hint">← 표는 좌우로 스크롤할 수 있습니다.</p>
+        <div class="callout">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">i</span>다채널 제품은 경계 채널을 먼저 봅니다</div>
+          <p>블루투스·Wi-Fi처럼 채널이 많은 제품은 <strong>최저·최고 채널과 2·3차 고조파</strong>에서 불요발사가 한도를 넘기기 쉽습니다. 최대 출력·최대 데이터율 모드에서 전 채널을 스캔하고, 채널 경계 주파수 바로 옆의 대역외 방출을 확인합니다. 펌웨어로 출력을 낮추는 대책은 통신 거리·감도에 영향을 주므로 사양과 함께 판단해야 합니다.</p>
+        </div>
+      </section>
+
+      <section id="safety">
+        <h2><span class="h2-no">05</span>전기안전 불합격 TOP 7 — 내전압·누설·접지·온도</h2>
+        <p>전기용품 안전인증·안전확인 시험은 적용 안전기준(예: 가정용 전기기기 KC 60335-1, 정보통신·영상기기 KC 62368-1 등)에 따라 항목과 허용치가 달라집니다. 아래는 시험소·인증기관 자료에서 반복적으로 언급되는 불합격 원인입니다. 수치는 예시이며 <strong>최종 판정은 해당 제품의 적용 기준</strong>을 따릅니다.</p>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>시험 항목</th>
+                <th>흔한 불합격 원인</th>
+                <th>사전 점검·대책</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>내전압(절연내력)</td>
+                <td>연면거리·공간거리 부족, 절연 슬리브·시트 누락, 전선 피복이 금속 모서리에 눌림, 납볼·이물, Y 커패시터·절연재 사양 변경</td>
+                <td>PCB 1차·2차 간 거리 확인, 절연 슬리브·타이·시트 조립 표준화, 조립 후 이물 검사, 부품 변경 이력 관리</td>
+              </tr>
+              <tr>
+                <td>절연저항</td>
+                <td>습기·오염·세척 후 건조 부족, 절연재 열화, 오래된 부품 보관</td>
+                <td>생산 전 건조·방습 보관, 기판 세척액 잔류 제거, 절연재 입고 검사</td>
+              </tr>
+              <tr>
+                <td>누설전류</td>
+                <td>EMI 필터 Y 커패시터 과다, 필터·전원부 변경, 접지 불량, 측정 조건·운전 모드 누락</td>
+                <td>Y 커패시터 값을 EMC 방출·누설전류 한도 안에서 함께 선정, 정격 전압·정격 부하·열안정 상태에서 측정</td>
+              </tr>
+              <tr>
+                <td>접지 연속성</td>
+                <td>분체 도장·페인트 위에 접지 나사 체결, 접지선 단면·압착 불량, 나사 풀림·산화, 접지 경로에 절연 부품</td>
+                <td>접지 접촉부 도장 전 마스킹, 톱니 와셔·압착 단자 사용, 조립 후 접지 저항 100% 검사</td>
+              </tr>
+              <tr>
+                <td>온도상승</td>
+                <td>통풍구 막힘·방열 설계 부족, 권선·단자·내부 배선 과열, 주변 부품과의 이격 부족, 저가 절연재</td>
+                <td>정격·최악 전압에서 열안정까지 측정, 통풍·방열 경로 확보, 권선·단자·케이스 온도 사전 측정</td>
+              </tr>
+              <tr>
+                <td>비정상 운전·과열 보호</td>
+                <td>팬 정지·흡배기 막힘·전복·단락 시 온도퓨즈·차단기가 작동하지 않음, 보호 회로 오동작</td>
+                <td>팬 정지·통풍구 막힘·전복 조건 시험, 온도퓨즈·과열 보호 회로 동작 온도 확인, 보호 회로 이중화 검토</td>
+              </tr>
+              <tr>
+                <td>구조·재료·기계적</td>
+                <td>연면거리·공간거리 부족, 볼프레셔·글로우와이어 등 내열·내화 미흡, 날카로운 가장자리, 전복 안정성 부족</td>
+                <td>절연재 CTI·내열 등급 확인, 최소 거리 설계, 외함·받침대 안정성 검토, 개구부 손가락 접근 시험</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-scroll-hint">← 표는 좌우로 스크롤할 수 있습니다.</p>
+        <div class="callout callout-tip">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">✓</span>접지 불합격은 “도장”에서 자주 시작됩니다</div>
+          <p>금속 외함에 접지 단자를 나사로 고정했는데 그 자리가 분체 도장면이면 도막이 절연층 역할을 해 접지 저항이 기준을 넘습니다. 접지 접촉부는 <strong>도장 전에 마스킹</strong>하고 톱니 와셔를 쓰며, 양산 라인 끝에 <strong>접지 연속성 전수 검사</strong>를 추가하면 같은 불합격을 반복하지 않습니다.</p>
+        </div>
+      </section>
+
+      <section id="debug">
+        <h2><span class="h2-no">06</span>사전 디버깅 6단계 — 재시험 전에 같은 문제를 책상에서 잡습니다</h2>
+        <ol class="num">
+          <li><strong>불합격 데이터를 보존합니다.</strong> 항목·주파수·마진·동작 모드·안테나 편파/높이·턴테이블 각도·시험 셋업 사진·펌웨어·하드웨어 버전을 모읍니다. 시험소에 전체 첨두 스캔과 셋업 사진을 요청합니다.</li>
+          <li><strong>책상에서 같은 조건으로 재현합니다.</strong> 케이블 길이·배치·부하·동작 모드를 시험실과 같게 맞추고, 케이블마다 전류 프로브나 근접장 프로브로 불합격 주파수의 노이즈가 가장 큰 경로를 찾습니다. 300 MHz 아래 소형 제품은 케이블이 방사 안테나인 경우가 많습니다.</li>
+          <li><strong>노이즈원과 전달 경로를 추정합니다.</strong> 스펙트럼의 좁은 선은 클럭 고조파, 넓은 혹은 스위칭 컨버터·모터, 케이블을 움직이면 피크가 움직이면 케이블 공진, 통신 중에만 나타나면 USB·HDMI·이더넷 등 고속 인터페이스입니다.</li>
+          <li><strong>한 번에 하나씩 대책을 적용하고 A/B로 측정합니다.</strong> 펌웨어(불필요 클럭·출력 끄기, 구동 세기, 스프레드 스펙트럼) → 보드(직렬 저항·페라이트 비드·필터·차폐 본딩) → 레이아웃·외함 순으로 비용이 낮은 것부터 시도합니다. 가장 나쁜 선이 내려가면 다음 고조파를 다시 확인합니다.</li>
+          <li><strong>사전 시험에서 마진을 확보합니다.</strong> 책상 측정은 시험실 한도와 직접 비교할 수 없으므로 상대 변화를 기록하고, 정식 시험 전 간이 측정으로 3~6 dB 이상 여유를 두는 것을 목표로 합니다. 케이블·부하를 바꿔도 결과가 유지되는지 확인합니다.</li>
+          <li><strong>변경 이력표를 만들어 재시험을 신청합니다.</strong> 실패 조건, 적용 대책, 측정 변화, 부작용(발열·누설전류·통신 품질), 시료·펌웨어 버전을 표로 정리해 시험기관에 제출합니다. 같은 변경이 양산 BOM·회로도·설명서에 반영됐는지도 확인합니다.</li>
+        </ol>
+        <div class="callout">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">i</span>근접장 프로브 값은 한도와 직접 비교하지 않습니다</div>
+          <p>근접장 프로브로 읽은 dBµV는 3 m·10 m 거리의 dBµV/m 한도와 정해진 관계가 없습니다. <strong>같은 주파수·같은 위치·같은 높이에서 대책 전후를 비교</strong>하는 상대값으로만 쓰고, 최종 적합 판정은 인정된 시험소의 측정으로 합니다.</p>
+        </div>
+      </section>
+
+      <section id="cost">
+        <h2><span class="h2-no">07</span>재시험 비용·기간 줄이기 — 공개 수수료와 실무 체크리스트</h2>
+        <h3>시험기관 공개 수수료로 보는 비용 구조</h3>
+        <p>전파·EMC 시험 수수료는 시험 항목·모드 수에 따라 다르며, 시험기관이 공개한 수수료표를 보면 대략의 규모를 가늠할 수 있습니다. 아래는 2026년 공개 자료를 기준으로 정리한 예시이며, <strong>실제 견적은 제품 사양·모드 수·시험소 일정</strong>에 따라 달라집니다.</p>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>시험 분야</th>
+                <th>공개 수수료 예시</th>
+                <th>공개 소요 기간</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>EMC 방출·내성(멀티미디어)</td>
+                <td class="num">KS C 9832 400,000원<small>DEKRA 2026 기준</small></td>
+                <td class="num">4일</td>
+                <td>1개 시험 모드, VAT·접수비 별도</td>
+              </tr>
+              <tr>
+                <td>EMC 내성(멀티미디어)</td>
+                <td class="num">KS C 9835 900,000원</td>
+                <td class="num">4일</td>
+                <td>시험소·모드에 따라 변동</td>
+              </tr>
+              <tr>
+                <td>무선설비 공통 EMC·특정소출력</td>
+                <td class="num">KS X 3124·3125·3126 각 600,000원</td>
+                <td class="num">5일</td>
+                <td>Intertek은 무선 1,200,000원 / 3일 공개</td>
+              </tr>
+              <tr>
+                <td>가정용 전기기기 EMC</td>
+                <td class="num">KS C 9814-1/2 1,200,000원</td>
+                <td class="num">4일</td>
+                <td>DEKRA 2026 기준</td>
+              </tr>
+              <tr>
+                <td>EMC 시험(제품·환경별)</td>
+                <td class="num">1,200,000~3,000,000원</td>
+                <td class="num">2~5일</td>
+                <td>Intertek 2026, 제품·모드에 따라</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-scroll-hint">← 표는 좌우로 스크롤할 수 있습니다.</p>
+        <p>중요한 것은 <strong>“소요 기간은 부적합이 없는 조건”</strong>이라는 점입니다. 불합격이 나오면 그 기간에 원인 분석·대책·재시험 일정이 더해집니다. EMC 시험 한 항목이 40만~120만원이고, 무선 시험이 60만~120만원대라면 재시험을 한 번 줄이는 것만으로 수십만~수백만원과 몇 주를 아낄 수 있습니다.</p>
+        <h3>재시험 전 실무 체크리스트</h3>
+        <ul class="checklist">
+          <li><strong>양산품과 같은 BOM·같은 부품</strong>으로 시료를 보냅니다. 시험용 임시 필터·점퍼가 양산에 반영되지 않으면 인증 후 사후관리에서 문제됩니다.</li>
+          <li><strong>케이블·어댑터·부하를 시험 조건과 동일하게</strong> 준비합니다. 같은 제품도 케이블 길이·어댑터 모델에 따라 방출이 달라집니다.</li>
+          <li><strong>펌웨어 버전을 동결</strong>하고, 시험 모드(최대 출력·최대 부하·통신 동작)를 문서로 남깁니다. 시험 중 펌웨어를 바꾸지 않습니다.</li>
+          <li><strong>인증된 어댑터·무선 모듈을 사용</strong>해 시험 범위를 줄입니다. 이미 적합성평가·안전인증을 받은 부품의 인증서·성적서를 준비합니다.</li>
+          <li><strong>표시·라벨·설명서·회로도·부품명세표</strong>를 최신 상태로 맞춥니다. 라벨 오류·설명서 누락은 시험과 별개로 보완 사유가 됩니다.</li>
+          <li><strong>실패 항목별 대책 우선순위</strong>를 정합니다. 큰 초과 항목 하나를 잡으면 나머지가 함께 내려가는 경우가 많습니다.</li>
+          <li><strong>시험기관과 재시험 범위·비용을 사전 합의</strong>합니다. 부분 재시험 가능 여부, 변경 영향 범위, 추가 시료 수를 견적에 반영합니다.</li>
+          <li><strong>사전 시험 결과와 변경 이력표</strong>를 시험기관에 제출합니다. 대책의 근거와 양산 반영 여부를 보여 주면 재시험 일정이 짧아집니다.</li>
+          <li><strong>시료 여분을 확보</strong>합니다. 시험 중 파손·개조·재측정이 필요할 때 바로 대응할 수 있습니다.</li>
+          <li><strong>접수·시험 예약 일정을 먼저 잡습니다.</strong> 연말·성수기에는 시험기관 대기열이 길어질 수 있습니다.</li>
+        </ul>
+        <div class="callout callout-warn">
+          <div class="c-title"><span class="c-ico" aria-hidden="true">!</span>“시험소에서 임시로 고쳐 합격”은 양산에서 다시 터집니다</div>
+          <p>시험 중 시험소에서 임시로 페라이트·커패시터를 붙여 통과하더라도, 그 변경이 양산 설계·BOM·검사 공정에 반영되지 않으면 양산품은 인증 당시 상태와 달라집니다. 적합성평가를 받은 기자재의 회로·부품을 변경하면 변경신고와 재시험 대상이 될 수 있고, 사후관리 시험에서 부적합이 나오면 시정명령·판매중지·인증취소로 이어집니다.</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2><span class="h2-no">08</span>자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>EMC 시험에 불합격하면 모든 항목을 다시 시험해야 하나요?</summary>
+            <div class="faq-a"><p>항상 전체를 다시 하는 것은 아닙니다. 불합격한 항목과 대책으로 영향받는 항목·모드·주파수 범위를 시험기관과 함께 정해 부분 재시험을 협의하는 것이 일반적입니다. 다만 부분 재시험 허용 여부와 범위는 적용 기준·시험기관 판단에 따르므로, 대책 적용 내역과 변경 부품·회로·펌웨어를 문서로 정리해 재시험 전에 시험기관에 확인해야 합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>가장 흔한 KC 시험 불합격 원인은 무엇인가요?</summary>
+            <div class="faq-a"><p>전자파에서는 방사 방출(RE)과 전도 방출(CE)이 가장 흔하고, 원인은 클럭 고조파, 스위칭 전원의 리플, 케이블의 안테나화, 그라운드 리턴 경로 불연속입니다. 내성 시험에서는 ESD·EFT·서지에서 리셋·오작동이 나오는 경우가 많으며 보호 소자 배치와 펌웨어 복구 로직이 함께 문제됩니다. 전기안전에서는 내전압·누설전류·접지 연속성·온도상승·연면거리 부족이 반복되는 불합격 사유입니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>필터나 페라이트만 추가하면 해결되나요?</summary>
+            <div class="faq-a"><p>임시 대책으로 효과를 보는 경우가 있지만, 원인을 찾지 않고 부품만 추가하면 다른 주파수대역이 다시 한도를 넘거나 누설전류·발열·무선 성능이 나빠질 수 있습니다. 먼저 불합격 주파수와 노이즈원·전달 경로를 확인하고, 한 번에 하나씩 변경해 A/B로 효과를 측정한 뒤 양산 설계에 반영해야 합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>사전 시험(pre-compliance)만으로 합격을 보장할 수 있나요?</summary>
+            <div class="faq-a"><p>아니요. 사내·간이 사전 시험은 방향을 확인하는 상대 측정이며, 인정된 시험소의 적합성 측정을 대신하지 못합니다. 다만 시험소와 비슷한 케이블 배치·동작 모드·펌웨어로 사전 시험을 해 두면 불합격 가능성을 크게 줄이고, 재시험 횟수를 줄여 비용과 일정을 절약할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>재시험까지 일정은 얼마나 걸리나요?</summary>
+            <div class="faq-a"><p>시험기관 공개 수수료표의 소요 기간은 시험 시작 후 부적합이 없는 조건에서 EMC 2~5일, 무선 3~5일 수준이지만, 접수·시료 대기·성적서 발급과 재시험 예약은 별도입니다. 불합격이 나오면 원인 분석, 대책 적용, 사전 시험, 재시험 일정이 더해져 통상 몇 주가 추가되므로, 첫 시험 일정에는 재시험 여유를 포함해 잡는 것이 안전합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>전기안전과 EMC를 함께 봐야 하는 이유는 무엇인가요?</summary>
+            <div class="faq-a"><p>같은 부품이 두 시험에 반대로 작용하는 경우가 많기 때문입니다. 대표적으로 EMC 전도 방출을 줄이려고 Y 커패시터를 키우면 접지로 흐르는 누설전류가 늘어 전기안전 시험에서 불합격할 수 있습니다. 전원 필터, 절연 거리, 접지 구조는 EMC와 전기안전을 동시에 만족해야 하므로 설계 초기부터 두 기준을 함께 검토해야 합니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="sources">
+        <h2><span class="h2-no">09</span>공식 출처와 확인 기준</h2>
+        <ul class="src-list">
+          <li>전파법 제58조의2(적합성평가)·제84조·제86조·제90조·제92조 — <a href="https://www.law.go.kr/법령/전파법" target="_blank" rel="noopener noreferrer">law.go.kr/법령/전파법</a></li>
+          <li>국립전파연구원 적합성평가 제도 개요·위반사례 안내 — <a href="https://www.rra.go.kr/ko/license/A_a_about.do" target="_blank" rel="noopener noreferrer">rra.go.kr/ko/license/A_a_about.do</a></li>
+          <li>국립전파연구원 적합성평가 위반사례(과태료·벌칙 기준) — <a href="https://www.rra.go.kr/FileDownSvl?file_parentseq=6168&amp;file_seq=1&amp;file_type=notice" target="_blank" rel="noopener noreferrer">rra.go.kr 적합성평가 위반사례</a></li>
+          <li>국립전파연구원 EMC 설계·대책사례(인버터) — <a href="https://www.rra.go.kr/FileDownSvl?file_parentseq=684&amp;file_seq=1&amp;file_type=research2" target="_blank" rel="noopener noreferrer">rra.go.kr EMC 대책사례</a></li>
+          <li>무선설비 적합성평가 시험방법 KS X 3123 — <a href="https://www.rra.go.kr/ko/reference/kcsList_view.do?nb_seq=5952&amp;nb_type=6" target="_blank" rel="noopener noreferrer">rra.go.kr KS X 3123</a></li>
+          <li>무선기기의 공통 전자파적합성 시험방법 KS X 3124:2020 — <a href="https://www.rra.go.kr/FileDownSvl?file_parentseq=134&amp;file_seq=3&amp;file_type=LAWKR" target="_blank" rel="noopener noreferrer">rra.go.kr KS X 3124</a></li>
+          <li>DEKRA Korea KC 시험 수수료 및 소요기간 산정 절차(2026-06-08) — <a href="https://dekraprod-media.e-spirit.cloud/59f56f20-7cb6-4ad1-9a7f-d930dfc9cfae/media/kc-test-fee-and-required-period-kc-2026.pdf" target="_blank" rel="noopener noreferrer">dekra KC 시험 수수료표</a></li>
+          <li>Intertek Korea KC 전자파적합성 시험 수수료 및 시험 기간 안내(2026-07-22) — <a href="https://www.intertek.co.kr/common/file/industries/2026_KC%20%EC%A0%84%EC%9E%90%ED%8C%8C%20%EC%A0%81%ED%95%A9%EC%84%B1%20%EC%88%98%EC%88%98%EB%A3%8C%20%EB%B0%8F%20%EC%8B%9C%ED%97%98%EA%B8%B0%EA%B0%84_20260722.pdf" target="_blank" rel="noopener noreferrer">intertek KC 수수료표</a></li>
+          <li>국가기술표준원 전기용품 안전관리제도·안전기준 — <a href="https://www.kats.go.kr/content.do?cmsid=44" target="_blank" rel="noopener noreferrer">kats.go.kr/content.do?cmsid=44</a></li>
+          <li>EMC 불합격 원인 분석·대책 참고 자료 — <a href="https://www.n-gctl.com/blog/emc-test-failure-solutions" target="_blank" rel="noopener noreferrer">뉴글로벌인증시험원</a> · <a href="https://emctoolbox.com/ko/blog/emc-test-failure-common-root-causes-fixes/" target="_blank" rel="noopener noreferrer">EMC 툴박스</a></li>
+        </ul>
+        <p class="article-note">이 글은 공개 법령·시험방법·시험기관 안내를 정리한 1차 안내입니다. 시험 항목·판정 기준·수수료·기간은 제품과 적용 안전기준, 시험기관 일정에 따라 달라지므로 접수 전 해당 시험기관에서 최종 확인하세요. 모든 항목 확인일 2026-12-24, Asia/Bangkok 기준.</p>
+      </section>
+
+      <div class="cta-box" aria-label="다음 단계">
+        <div class="cta-copy">
+          <p class="eyebrow eyebrow-light">Next step</p>
+          <h3>전파·EMC·무선 시험기관과 사전 시험 가능 기관을 찾아보세요</h3>
+          <p>국립전파연구원 지정 시험기관을 취급 분야·지역·실무 조건으로 좁혀 연락처와 출처를 확인할 수 있습니다.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="../?domain=radio,wireless&amp;type=lab#directory">전파·무선 시험기관 보기 →</a>
+          <a class="btn btn-ghost" href="../?flag=testDirect#directory">시험비 직접 수행 가능 기관 보기</a>
+        </div>
+      </div>
+
+      <div class="related">
+        <p class="related-title">같이 보면 좋은 가이드</p>
+        <div class="related-grid">
+          <a class="rel-card" href="kc-cost-guide.html">
+            <span class="rel-tag">Guide 01 · 비용</span>
+            <strong>KC인증 비용 총정리 — 시험비·대행 수수료·품목별 예상 견적</strong>
+            <span class="rel-desc">법정 수수료 비교표, 공개 대행비 3곳 시세, 대행사 vs 직접 신청, 비용 절감 7가지.</span>
+            <span class="rel-go">가이드 읽기 →</span>
+          </a>
+          <a class="rel-card" href="battery-kc-62133.html">
+            <span class="rel-tag">Guide 03 · 배터리</span>
+            <strong>리튬이온 배터리 KC 62133-2 인증 절차·서류·기간 체크리스트</strong>
+            <span class="rel-desc">단전지(셀)와 전지(팩) 구분, KTC·KTR·KTL 진행 흐름, UN38.3과의 차이, 샘플 수량과 체크리스트.</span>
+            <span class="rel-go">가이드 읽기 →</span>
+          </a>
+          <a class="rel-card" href="kc-exemption-guide.html">
+            <span class="rel-tag">Guide 04 · 면제·직구</span>
+            <strong>해외직구·구매대행·소량 수입 KC인증 면제 기준과 위반 과태료</strong>
+            <span class="rel-desc">개인 자가사용 1대 면제, 구매대행 특례·제외 품목, 어린이제품 구매대행 금지, 형사처벌·과태료 기준.</span>
+            <span class="rel-go">가이드 읽기 →</span>
+          </a>
+          <a class="rel-card" href="kc-children-textile.html">
+            <span class="rel-tag">Guide 05 · 어린이·유아동</span>
+            <strong>어린이제품·유아동 의류·완구 KC인증 등급 구분과 비용 절감</strong>
+            <span class="rel-desc">안전인증·안전확인·공급자적합성확인 차이, 36개월 기준, 시험 항목·기간·수수료와 원단 관리 팁.</span>
+            <span class="rel-go">가이드 읽기 →</span>
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <aside class="toc" aria-label="목차">
+      <div class="toc-title">목차</div>
+      <ol>
+        <li><a href="#summary">3줄 결론</a></li>
+        <li><a href="#report">불합격 통보서 읽기</a></li>
+        <li><a href="#emc">EMC 불합격 TOP 5</a></li>
+        <li><a href="#rf">무선 RF 불합격 TOP 5</a></li>
+        <li><a href="#safety">전기안전 불합격 TOP 7</a></li>
+        <li><a href="#debug">사전 디버깅 6단계</a></li>
+        <li><a href="#cost">재시험 비용·기간 줄이기</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#sources">공식 출처</a></li>
+      </ol>
+      <div class="toc-cta">
+        <a href="../?domain=radio,wireless#directory">전파·무선 시험기관 →</a>
+        <a href="../#calculator">비용 진단기 →</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>KC인증 디렉토리</strong> <span class="footer-ver">실전 가이드 · 확인일 2026-12-24</span>
+      <p>공개 웹·공공데이터만으로 수집한 B2B 비교 디렉토리입니다. 본 가이드는 공개 법령·시험방법과 시험기관 공개 자료를 정리한 참고 자료이며, 시험·인증의 최종 판단은 공식 기관 확인을 따릅니다.</p>
+    </div>
+    <div class="footer-meta">
+      <span>확인일 2026-12-24</span>
+      <span>·</span>
+      <span>출처: law.go.kr / rra.go.kr / kats.go.kr / 시험기관 공개 수수료표</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
