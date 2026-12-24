@@ -546,3 +546,33 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------------------------------------------------------------- CHECKER ENTRY (30초 자가진단기) */
+.main-nav a.nav-highlight { color: #1848b3; background: var(--brand-soft); }
+.main-nav a.nav-highlight:hover { background: #dce8ff; color: #123a91; }
+.main-nav a[aria-current="page"] { background: var(--navy-900); color: #fff; }
+.main-nav a[aria-current="page"]:hover { background: var(--navy-900); color: #fff; }
+
+.btn-light { background: #fff; color: var(--navy-900); box-shadow: 0 8px 22px rgba(4, 12, 28, .28); }
+.btn-light:hover { box-shadow: 0 10px 28px rgba(4, 12, 28, .36); }
+
+.checker-strip { position: relative; background: linear-gradient(180deg, #0a1c38 0%, #0d274c 100%); color: #fff; border-top: 1px solid rgba(255, 255, 255, .08); }
+.checker-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; flex-wrap: wrap; }
+.checker-strip-copy { min-width: 0; }
+.checker-strip-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px;
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: #0a2a5c; background: #8eb8ff; padding: 3px 10px; border-radius: 999px;
+}
+.checker-strip h2 { font-size: clamp(19px, 2.2vw, 25px); font-weight: 800; letter-spacing: -.03em; line-height: 1.32; color: #fff; }
+.checker-strip p { margin-top: 5px; font-size: 13.5px; color: #b9cfea; line-height: 1.6; max-width: 720px; }
+.checker-strip-btn { flex: 0 0 auto; }
+
+@media (max-width: 760px) {
+  .checker-strip-inner { padding: 18px 0; gap: 14px; }
+  .checker-strip-btn { flex: 1 1 100%; }
+}
+
+@media (max-width: 760px) {
+  .hero-actions .btn-primary { flex: 1 1 100%; }
+}
