@@ -450,6 +450,10 @@ p { margin: 0; }
 .footer-ver { margin-left: 8px; font-size: 11px; color: #7f9bc4; }
 .site-footer p { margin-top: 4px; }
 .footer-meta { display: flex; gap: 8px; flex-wrap: wrap; color: #7f9bc4; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 18px; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.footer-links a { color: #b9cde9; font-weight: 600; }
+.footer-links a:hover { color: #fff; }
+.footer-links .sep { color: #4d6b96; }
 
 /* ---------------------------------------------------------------- MODAL */
 .modal-backdrop {
