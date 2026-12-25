@@ -372,7 +372,7 @@
         <p class="p-feature">${esc(feature)}</p>
         <div class="p-actions">
           <button type="button" class="primary" data-detail="${esc(p.id)}">상세 보기</button>
-          ${web ? `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>` : ''}
+          ${web ? (p.websiteDown ? `<span class="web-down" title="등록된 홈페이지에 현재 접속할 수 없음">홈페이지 접속 불가</span>` : `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>`) : ''}
         </div>
       </article>`;
   }
@@ -487,7 +487,7 @@
         </div>
         <div class="m-info">
           <div class="k">공식 홈페이지</div>
-          <div class="v">${web ? `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(p.website)} ↗</a>` : '—'}${altWebLine}</div>
+          <div class="v">${web ? (p.websiteDown ? `<span style="color:var(--muted)">${esc(p.website)}</span> <small style="color:var(--muted);font-weight:600">(현재 접속 불가 · ${esc(p.websiteCheckedAt || '')} 확인)</small>` : `<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(p.website)} ↗</a>`) : '—'}${altWebLine}</div>
         </div>
         <div class="m-info">
           <div class="k">확인일</div>

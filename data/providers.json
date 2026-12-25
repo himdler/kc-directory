@@ -454,7 +454,7 @@
       "phone": "02-3451-7000",
       "altPhone": null,
       "email": null,
-      "website": "https://www.kotiti.re.kr",
+      "website": "https://www.kotiti-global.com",
       "domains": [
         "child-household"
       ],
@@ -2166,7 +2166,7 @@
         "국립전파연구원 지정시험기관 KR0022",
         "유선 설비 시험"
       ],
-      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인 · 등록된 홈페이지(etl.re.kr)가 현재 접속되지 않음(2026-12-25 확인) — 전화 문의",
       "sourceUrls": [
         "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
         "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0022"
@@ -2180,7 +2180,9 @@
         "무선(Wi-Fi·블루투스)",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-23",
+      "websiteDown": true,
+      "websiteCheckedAt": "2026-12-25"
     },
     {
       "id": "lab-kr0023",
@@ -2378,7 +2380,7 @@
       "altPhone": null,
       "fax": null,
       "email": null,
-      "website": "http://www.hct.co.kr",
+      "website": "https://hct.co.kr",
       "domains": [
         "radio",
         "wireless",
@@ -2945,7 +2947,7 @@
       "altPhone": null,
       "fax": null,
       "email": null,
-      "website": "http://www.tta.or.kr",
+      "website": "https://www.tta.or.kr",
       "domains": [
         "wireless",
         "overseas"
@@ -3035,7 +3037,7 @@
       "altPhone": null,
       "fax": null,
       "email": null,
-      "website": "http://www.deckra.co.kr",
+      "website": "https://www.dekra.kr/ko/homepage/",
       "domains": [
         "radio",
         "wireless",
@@ -3323,7 +3325,7 @@
         "전자파강도 측정",
         "유선 설비 시험"
       ],
-      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인",
+      "caution": "지정 범위·시험항목은 RRA 지정시험기관 상세에서 최신 확인 · 등록된 홈페이지(the-eng.co.kr)가 현재 접속되지 않음(2026-12-25 확인) — 전화 문의",
       "sourceUrls": [
         "https://www.rra.go.kr/ko/license/A_e_testorgan.do",
         "https://www.rra.go.kr/ko/license/A_b_popup_aea.do?aea_cd=KR0160"
@@ -3337,7 +3339,9 @@
         "무선(Wi-Fi·블루투스)",
         "해외인증(FCC·CE·TELEC)"
       ],
-      "verifiedAt": "2026-12-23"
+      "verifiedAt": "2026-12-23",
+      "websiteDown": true,
+      "websiteCheckedAt": "2026-12-25"
     },
     {
       "id": "lab-kr0161",
@@ -3623,7 +3627,7 @@
       "altPhone": null,
       "fax": null,
       "email": null,
-      "website": "http://www.element.com/kr/locations/asia/suwon",
+      "website": "https://www.element.com/locations/asia/suwon",
       "domains": [
         "wireless",
         "overseas"
