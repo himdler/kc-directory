@@ -780,6 +780,7 @@
               </table>
             </div>
           </div>
+          <p class="chk-scroll-hint">← 표는 좌우로 스크롤할 수 있습니다.</p>
           <ul class="bullet-list" style="margin-top:13px">
             <li><strong>공개 대행비 3곳</strong> — LooKC · 일 잘하는 도깨비 인증연구소 · 해봄관세사무소(관세사 서류 대행 중심 3만 원~, 시세 합산 제외). 모두 VAT 별도, 시험비 별도입니다.</li>
             <li><strong>법정 수수료 근거</strong> — 전파법 시행령 별표 14의3, 전기용품 및 생활용품 안전관리법 시행령 별표 2, 어린이제품법 시행규칙 별표 14 기준입니다.</li>
